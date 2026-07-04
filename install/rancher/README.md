@@ -71,7 +71,7 @@ $ cat docker-registry/install.sh | DOWNLOAD_SKIP=true DOCKER_ROOT=/data DOCKER_I
 	锚定 rancher 版本
 	$ export RANCHER_VERSION=2.14.2
 
-### k3s
+### 在线 - k3s
 	master 主节点
 	$ curl -sfL https://renlm.github.io/sh/k3s-install.sh | sh -s - server --tls-san k3s-master.local --cluster-init
 	
@@ -91,13 +91,13 @@ $ ctr -n k8s.io c ls
 $ istioctl version
 ```
 
-### cert-manager
+### 在线 - cert-manager
 	$ kubectl -n cert-manager get deploy cert-manager
 	$ helm install cert-manager /opt/k3s-install/cert-manager-${CERT_MANAGER_VERSION}.tgz \
         --namespace cert-manager --create-namespace \
         --set crds.enabled=true
         
-### rancher
+### 在线 - rancher
 	域名证书自动化
 	$ kubectl -n cattle-system rollout status deploy/rancher
 	$ helm install rancher /opt/k3s-install/rancher-${RANCHER_VERSION}.tgz \

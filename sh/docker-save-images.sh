@@ -217,6 +217,7 @@ for txt in $TXT_ARR; do
   download $txt_file $txt
   sed -i '/^#/d' $txt_file
   while IFS= read -r line; do
+    line=$(echo ${line} | sed "s|docker.io/||g")
     docker_pull $line
   done < $txt_file
 done
