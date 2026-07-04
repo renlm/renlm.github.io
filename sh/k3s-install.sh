@@ -16,6 +16,7 @@ set -o noglob
 RANCHER_VERSION=${RANCHER_VERSION:-"2.14.2"}
 INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
 INSTALL_INI="${INSTALL_URL}/install/rancher/${RANCHER_VERSION}/install.ini"
+DOWNLOAD_SKIP=${DOWNLOAD_SKIP:-false}
 # 执行模式
 # INSTALL: 安装
 # PKG: 生成离线安装包
