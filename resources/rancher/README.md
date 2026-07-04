@@ -1,4 +1,5 @@
-# Rancher
+# rancher
+	
 	$ export RANCHER_VERSION=2.14.2
 	$ helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 	$ helm fetch rancher-stable/rancher --version=${RANCHER_VERSION}
