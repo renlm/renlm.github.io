@@ -42,6 +42,8 @@
              rancher-images.txt
 			 
 ## 一键安装
+	锚定 rancher 版本
+	$ export RANCHER_VERSION=2.14.2
 
 ### k3s
 	master 主节点

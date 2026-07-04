@@ -12,7 +12,7 @@ set -o noglob
 # https://cert-manager.io/docs/installation/helm
 # https://istio.io/latest/docs/setup/additional-setup/download-istio-release
 # https://github.com/istio/istio/releases
-### 锚定 RANCHER 版本
+### 锚定 rancher 版本
 RANCHER_VERSION=${RANCHER_VERSION:-"2.14.2"}
 INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
 INSTALL_INI="${INSTALL_URL}/install/rancher/${RANCHER_VERSION}/install.ini"
