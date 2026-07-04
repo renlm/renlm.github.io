@@ -414,9 +414,10 @@ install_ini() {
     if [ $var_eq_num -eq 1 ]; then
       line_key=$(echo $line | cut -d "=" -f1)
       line_val=$(echo $line | cut -d "=" -f2)
-      line_val=$(eval "echo ${line_val} | sed 's/\\$/$/g'")
-      echo "export ${line_key}=${line_val}" >> ~/.bashrc
-      echo "${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
+      line_val=$(echo ${line_val} | sed "s|\${ARCH_ALIAS_UPPER}|${ARCH_ALIAS_UPPER}|g")
+      line_val=$(eval echo ${line_val} | sed "s/\\\$/\$/g")
+      echo " ${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
+      echo "export  ${line_key}=${line_val}" >> ~/.bashrc
       export ${line_key}=${line_val}
     fi
   done < ${DOWNLOADS_ROOT}/.install.ini
