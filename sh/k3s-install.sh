@@ -121,13 +121,16 @@ if [ "$ARCH" = auto ] || [ "$ARCH" = x86_64 ] || [ "$ARCH" = aarch64 ]; then
   fi
   if [ "$ARCH" = aarch64 ]; then
     ARCH_ALIAS=arm64
+    ARCH_ALIAS_UPPER=ARM64
   fi
   if [ "$ARCH" = x86_64 ]; then
     ARCH_ALIAS=amd64
+    ARCH_ALIAS_UPPER=AMD64
   fi
   {
     info "ARCH: $ARCH"
     info "ARCH_ALIAS: $ARCH_ALIAS"
+    info "ARCH_ALIAS_UPPER: $ARCH_ALIAS_UPPER"
   }
 else
   fatal "Unknown ARCH: $ARCH, auto or x86_64 or aarch64"
@@ -403,6 +406,18 @@ if [ "${CMD_K3S}" = server ]; then
 fi
 }
 
+install_ini() {
+  download ${DOWNLOADS_ROOT}/.install.ini ${INSTALL_INI}
+  while IFS= read -r line; do
+    var_eq_num=$(echo $line | tr -cd "=" | wc -c)
+    if [ $var_eq_num -eq 1 ]; then
+      line_key=$(echo $line | cut -d "=" -f1)
+      line_val=$(echo $line | cut -d "=" -f2)
+      
+    fi
+  done < ${DOWNLOADS_ROOT}/.install.ini
+}
+
 # [ aarch64 | x86_64 ]
 INSTALL_HELM_BIN=/usr/local/bin/helm
 INSTALL_K3S_BIN=/usr/local/bin/k3s
@@ -417,6 +432,7 @@ else
   rm -fr ${DOWNLOADS_ROOT}
 fi
 if [ ! -f ${INSTALL_K3S_BIN} ] || [ "${MODE}" = PKG ]; then
+  install_ini
   DOWNLOADS_FILE_SH=install.sh
   DOWNLOADS_FILE_HELM_BIN=helm/${INSTALL_HELM_VERSION}/helm-${INSTALL_HELM_VERSION}-linux-${ARCH_ALIAS}.tar.gz
   DOWNLOADS_FILE_K3S_BIN=k3s/${DOWNLOAD_K3S_VERSION}/k3s-${ARCH_ALIAS}
