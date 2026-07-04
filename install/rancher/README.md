@@ -6,39 +6,41 @@
 	$ helm fetch rancher-stable/rancher --version=${RANCHER_VERSION}
 	
 	轻量化镜像清单
-	$ rm -f rancher-images.txt \
-        && wget https://github.com/rancher/rancher/releases/download/v${RANCHER_VERSION}/rancher-images.txt \
-        && sed -i '/hardened/d' rancher-images.txt \
-        && sed -i '/harvester/d' rancher-images.txt \
-        && sed -i '/neuvector/d' rancher-images.txt \
-        && sed -i '/rke2/d' rancher-images.txt \
-        && sed -i '/cilium/d' rancher-images.txt \
-        && sed -i '/longhornio/d' rancher-images.txt \
-        && sed -i '/mirrored-sig-storage/d' rancher-images.txt \
-        && sed -i '/mirrored-cloud-provider-vsphere/d' rancher-images.txt \
-        && sed -i '/rancher\/aks/d' rancher-images.txt \
-        && sed -i '/rancher\/eks/d' rancher-images.txt \
-        && sed -i '/rancher\/gke/d' rancher-images.txt \
-        && sed -i '/rancher\/scc/d' rancher-images.txt \
-        && sed -i '/rancher\/appco/d' rancher-images.txt \
-        && sed -i '/rancher\/pushprox/d' rancher-images.txt \
-        && sed -i '/rancher\/mirrored-bci/d' rancher-images.txt \
-        && sed -i '/rancher\/mirrored-messagebird-sachet/d' rancher-images.txt \
-        && sed -i '/rancher\/compliance-operator/d' rancher-images.txt \
-        && sed -i '/rancher\/mirrored-sonobuoy-sonobuoy/d' rancher-images.txt \
-        && sed -i '/rancher\/mirrored-idealista-prom2teams/d' rancher-images.txt \
-        && sed -i '/rancher\/mirrored-jimmidyson-configmap-reload/d' rancher-images.txt \
-        && sed -i '/rancher\/mirrored-jkroepke-kube-webhook-certgen/d' rancher-images.txt \
-        && sed -i '/rancher\/supportability-review/d' rancher-images.txt \
-        && sed -i '/rancher\/mirrored-calico/d' rancher-images.txt \
-        && sed -i '/rancher\/rancher-csp-adapter/d' rancher-images.txt \
-        && sed -i '/rancher\/ui-plugin-catalog/d' rancher-images.txt \
-        && sed -i '/prometheus/d' rancher-images.txt \
-        && sed -i '/grafana/d' rancher-images.txt \
-        && sed -i '/elemental/d' rancher-images.txt \
-        && sed -i '/nginx/d' rancher-images.txt \
-        && sed -i '/-k3s/d' rancher-images.txt
-        
+	$ wget -O rancher-images.txt \
+        https://github.com/rancher/rancher/releases/download/v${RANCHER_VERSION}/rancher-images.txt \
+        && sed -i \
+             -e '/hardened/d' \
+             -e '/harvester/d' \
+             -e '/neuvector/d' \
+             -e '/rke2/d' \
+             -e '/cilium/d' \
+             -e '/longhornio/d' \
+             -e '/mirrored-sig-storage/d' \
+             -e '/mirrored-cloud-provider-vsphere/d' \
+             -e '/rancher\/aks/d' \
+             -e '/rancher\/eks/d' \
+             -e '/rancher\/gke/d' \
+             -e '/rancher\/scc/d' \
+             -e '/rancher\/appco/d' \
+             -e '/rancher\/pushprox/d' \
+             -e '/rancher\/mirrored-bci/d' \
+             -e '/rancher\/mirrored-messagebird-sachet/d' \
+             -e '/rancher\/compliance-operator/d' \
+             -e '/rancher\/mirrored-sonobuoy-sonobuoy/d' \
+             -e '/rancher\/mirrored-idealista-prom2teams/d' \
+             -e '/rancher\/mirrored-jimmidyson-configmap-reload/d' \
+             -e '/rancher\/mirrored-jkroepke-kube-webhook-certgen/d' \
+             -e '/rancher\/supportability-review/d' \
+             -e '/rancher\/mirrored-calico/d' \
+             -e '/rancher\/rancher-csp-adapter/d' \
+             -e '/rancher\/ui-plugin-catalog/d' \
+             -e '/prometheus/d' \
+             -e '/grafana/d' \
+             -e '/elemental/d' \
+             -e '/nginx/d' \
+             -e '/-k3s/d' \
+             rancher-images.txt
+			 
 ## 一键安装
 
 ### k3s
@@ -68,6 +70,7 @@ $ istioctl version
         --set crds.enabled=true
         
 ### rancher
+	域名证书自动化
 	$ kubectl -n cattle-system rollout status deploy/rancher
 	$ helm install rancher /opt/k3s-install/rancher-${RANCHER_VERSION}.tgz \
         --namespace cattle-system --create-namespace \
