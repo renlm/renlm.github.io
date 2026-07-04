@@ -408,8 +408,9 @@ fi
 }
 
 install_ini() {
+  INSTALL_TIME=$(date +"%Y-%m-%d %H:%M:%S.%N")
   download ${DOWNLOADS_ROOT}/.install.ini ${INSTALL_INI}
-  echo > ${DOWNLOADS_ROOT}/install.ini
+  echo "# ${INSTALL_TIME}" > ${DOWNLOADS_ROOT}/install.ini
   while IFS= read -r line; do
     var_eq_num=$(echo $line | tr -cd "=" | wc -c)
     if [ $var_eq_num -eq 1 ]; then
@@ -420,6 +421,8 @@ install_ini() {
       echo " ${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
       echo "export  ${line_key}=${line_val}" >> ~/.bashrc
       export ${line_key}=${line_val}
+    else
+      echo "${line}" >> ${DOWNLOADS_ROOT}/install.ini
     fi
   done < ${DOWNLOADS_ROOT}/.install.ini
 }
