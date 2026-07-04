@@ -12,6 +12,7 @@ set -o noglob
 # https://cert-manager.io/docs/installation/helm
 # https://istio.io/latest/docs/setup/additional-setup/download-istio-release
 # https://github.com/istio/istio/releases
+### 锚定 RANCHER 版本
 RANCHER_VERSION=${RANCHER_VERSION:-"2.14.2"}
 INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
 INSTALL_INI="${INSTALL_URL}/install/rancher/${RANCHER_VERSION}/install.ini"
@@ -26,36 +27,6 @@ MODE=${MODE:-"INSTALL"}
 ARCH=${ARCH:-"auto"}
 # K3S内部CA证书的最大有效期上限，最大值被限制为3650天（10年）
 CATTLE_NEW_SIGNED_CERT_EXPIRATION_DAYS=3650
-### [ 一键安装 ] master 主节点
-# $ curl -sfL https://renlm.github.io/sh/k3s-install.sh | sh -s - server --tls-san k3s-master.local --cluster-init
-### [ 一键安装 ] master 从节点
-# $ curl -sfL https://renlm.github.io/sh/k3s-install.sh | sh -s - server --server https://k3s-master.local:6443
-### [ 一键安装 ] agent 节点
-# $ curl -sfL https://renlm.github.io/sh/k3s-install.sh | sh -s - agent --server https://k3s-master.local:6443
-### 重载命令行别名
-# $ source ~/.bashrc
-# $ helm version
-# $ kubectl get nodes
-# $ kubectl version --output=json
-# $ ctr -n k8s.io c ls
-########################################################################
-###### 域名证书自动化
-### 安装cert-manager v1.20.2
-# https://cert-manager.io/docs/installation/helm
-# $ kubectl -n cert-manager get deploy cert-manager
-# $ helm install cert-manager /opt/k3s-install/cert-manager-v1.20.2.tgz \
-#     --namespace cert-manager --create-namespace \
-#     --set crds.enabled=true
-### 安装rancher v2.14.2
-# https://ranchermanager.docs.rancher.com/zh/getting-started/installation-and-upgrade/installation-references/helm-chart-options
-# $ kubectl -n cattle-system rollout status deploy/rancher
-# $ helm install rancher /opt/k3s-install/rancher-2.14.2.tgz \
-#     --namespace cattle-system --create-namespace \
-#     --set hostname=rancher.renlm.cn \
-#     --set ingress.tls.source=letsEncrypt \
-#     --set letsEncrypt.email=renlm@21cn.com \
-#     --set letsEncrypt.ingress.class=traefik \
-#     --set replicas=3
 ########################################################################
 
 ########################################################################
@@ -74,16 +45,14 @@ CATTLE_NEW_SIGNED_CERT_EXPIRATION_DAYS=3650
 ### [ 离线安装 ] agent 节点
 # $ cat k3s-install/install.sh | DOWNLOAD_SKIP=true sh -s - agent --disable=traefik --server https://k3s-master.local:6443
 ########################################################################
-### 安装cert-manager v1.20.2
-# https://cert-manager.io/docs/installation/helm
+### 安装cert-manager
 # $ kubectl -n cert-manager get deploy cert-manager
-# $ helm install cert-manager k3s-install/cert-manager-v1.20.2.tgz \
+# $ helm install cert-manager k3s-install/cert-manager-${CERT_MANAGER_VERSION}.tgz \
 #     --namespace cert-manager --create-namespace \
 #     --set crds.enabled=true
-### 安装rancher v2.14.2
-# https://ranchermanager.docs.rancher.com/zh/getting-started/installation-and-upgrade/installation-references/helm-chart-options
+### 安装rancher
 # $ kubectl -n cattle-system rollout status deploy/rancher
-# $ helm install rancher k3s-install/rancher-2.14.2.tgz \
+# $ helm install rancher k3s-install/rancher-${RANCHER_VERSION}.tgz \
 #     --namespace cattle-system --create-namespace \
 #     --set hostname=rancher.renlm.cn \
 #     --set ingress.enabled=false \
