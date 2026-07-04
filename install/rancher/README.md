@@ -48,7 +48,7 @@
         --txt https://renlm.github.io/install/istio/1.30.2/istio-images.txt \
         --output rancher-images-v2.14.2
 		
-## 一键安装
+## 在线安装
 	锚定 rancher 版本
 	$ export RANCHER_VERSION=2.14.2
 
