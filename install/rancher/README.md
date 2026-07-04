@@ -167,6 +167,7 @@ $ istioctl version
 	
 ### istio
 	https://istio.io/latest/docs/ambient/install/istioctl
-	$ istioctl version
 	$ istioctl install --set profile=ambient --skip-confirmation
+	$ kubectl create namespace istio-ingress
+	$ istioctl install -y -f k3s-install/istio.yaml
 	
