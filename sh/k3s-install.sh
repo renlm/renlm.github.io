@@ -385,7 +385,7 @@ fi
   printf "[ ${_GREEN_}启动服务${_NC_} ] ${SYSTEM_NAME}\n"
 }
 {
-  ln -sf /usr/local/helm-${INS_HELM_VERSION} /usr/local/helm
+  ln -sf /usr/local/helm-${HELM_VERSION} /usr/local/helm
   ln -sf /usr/local/helm/helm /usr/local/bin/helm
   ln -sf /usr/local/istio-${INS_ISTIO_VERSION} /usr/local/istio
   ln -sf /usr/local/istio/bin/istioctl /usr/local/bin/istioctl
@@ -443,11 +443,11 @@ fi
 if [ ! -f ${INSTALL_K3S_BIN} ] || [ "${MODE}" = PKG ]; then
   install_ini
   DOWNLOADS_FILE_K3S_SH=install.sh
-  DOWNLOADS_FILE_HELM_TAR_GZ=helm/${INS_HELM_VERSION}/helm-${INS_HELM_VERSION}-linux-${ARCH_ALIAS}.tar.gz
+  DOWNLOADS_FILE_HELM_TAR_GZ=helm/${HELM_VERSION}/helm-${HELM_VERSION}-linux-${ARCH_ALIAS}.tar.gz
   DOWNLOADS_FILE_K3S_BIN=k3s/${_INS_K3S_VERSION_}/k3s-${ARCH_ALIAS}
   DOWNLOADS_FILE_K3S_IMAGES=k3s/${_INS_K3S_VERSION_}/k3s-airgap-images-${ARCH_ALIAS}.tar
-  DOWNLOADS_FILE_CERT_MANAGER_TGZ=cert-manager-${INS_CERT_MANAGER_VERSION}.tgz
-  DOWNLOADS_FILE_RANCHER_TGZ=rancher-${INS_RANCHER_VERSION}.tgz
+  DOWNLOADS_FILE_CERT_MANAGER_TGZ=cert-manager-${CERT_MANAGER_VERSION}.tgz
+  DOWNLOADS_FILE_RANCHER_TGZ=rancher-${RANCHER_VERSION}.tgz
   DOWNLOADS_FILE_RANCHER_YAML=rancher.yaml
   DOWNLOADS_FILE_ISTIO_TAR_GZ=istio-${INS_ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz
   DOWNLOADS_FILE_ISTIO_YAML=istio.yaml
@@ -466,7 +466,7 @@ if [ ! -f ${INSTALL_K3S_BIN} ] || [ "${MODE}" = PKG ]; then
   if [ "${MODE}" = INSTALL ]; then
     kernel_parameter_adjustment
     mkdir -p ${INSTALL_K3S_IMAGES}
-    tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_HELM_TAR_GZ} -C /usr/local --transform="s/linux-${ARCH_ALIAS}/helm-${INS_HELM_VERSION}/g"
+    tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_HELM_TAR_GZ} -C /usr/local --transform="s/linux-${ARCH_ALIAS}/helm-${HELM_VERSION}/g"
     tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_ISTIO_TAR_GZ} -C /usr/local
     cp ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_BIN} ${INSTALL_K3S_BIN}
     cp ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_IMAGES} ${INSTALL_K3S_IMAGES}

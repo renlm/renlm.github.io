@@ -113,7 +113,7 @@ $ istioctl version
 	锚定 rancher 版本
 	$ export RANCHER_VERSION=2.14.2
 	
-### k3s
+### 离线 - k3s
 	生成离线安装包
 	$ curl -sfL https://renlm.github.io/sh/k3s-install.sh | MODE=PKG ARCH=x86_64 sh
 	$ curl -sfL https://renlm.github.io/sh/k3s-install.sh | MODE=PKG ARCH=aarch64 sh
@@ -142,13 +142,13 @@ $ ctr -n k8s.io c ls
 $ istioctl version
 ```
 
-### cert-manager
+### 离线 - cert-manager
 	$ kubectl -n cert-manager get deploy cert-manager
 	$ helm install cert-manager k3s-install/cert-manager-${CERT_MANAGER_VERSION}.tgz \
         --namespace cert-manager --create-namespace \
         --set crds.enabled=true
         
-### rancher
+### 离线 - rancher
 	$ kubectl -n cattle-system rollout status deploy/rancher
 	$ helm install rancher k3s-install/rancher-${RANCHER_VERSION}.tgz \
         --namespace cattle-system --create-namespace \
@@ -165,7 +165,7 @@ $ istioctl version
 	卸载 Rancher
 	$ helm uninstall rancher -n cattle-system
 	
-### istio
+### 离线 - istio
 	https://istio.io/latest/docs/ambient/install/istioctl
 	$ istioctl install -y --set profile=ambient
 	$ kubectl create namespace istio-ingress
