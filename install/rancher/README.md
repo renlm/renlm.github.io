@@ -4,6 +4,7 @@
 	$ helm fetch rancher-stable/rancher --version=${RANCHER_VERSION}
 	
 ## 镜像清单
+	$ export RANCHER_VERSION=2.14.2
 	$ wget -O rancher-images.txt \
         https://github.com/rancher/rancher/releases/download/v${RANCHER_VERSION}/rancher-images.txt \
         && sed -i \
