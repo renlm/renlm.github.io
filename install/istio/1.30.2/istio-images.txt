@@ -10,3 +10,11 @@ docker.io/prom/prometheus:v3.10.0
 docker.io/apache/skywalking-oap-server:9.7.0
 docker.io/apache/skywalking-ui:9.1.0
 docker.io/openzipkin/zipkin-slim:3.4.0
+registry.istio.io/release/examples-bookinfo-details-v1:1.20.3
+registry.istio.io/release/examples-bookinfo-ratings-v1:1.20.3
+registry.istio.io/release/examples-bookinfo-reviews-v1:1.20.3
+registry.istio.io/release/examples-bookinfo-reviews-v2:1.20.3
+registry.istio.io/release/examples-bookinfo-reviews-v3:1.20.3
+registry.istio.io/release/examples-bookinfo-productpage-v1:1.20.3
+docker.io/otel/opentelemetry-collector-contrib:0.123.0
+docker.io/otel/opentelemetry-collector-contrib:0.73.0

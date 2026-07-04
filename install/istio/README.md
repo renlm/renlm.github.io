@@ -9,5 +9,8 @@
         && cat $ISTIO_PATH/samples/addons/prometheus.yaml | grep -oP 'image:\s*"\Kghcr\.io/[^"]*' >> istio-images.txt \
         && cat $ISTIO_PATH/samples/addons/prometheus.yaml | grep -oP 'image:\s*"\Kdocker\.io/[^"]*' >> istio-images.txt \
         && cat $ISTIO_PATH/samples/addons/extras/skywalking.yaml | grep -oP 'image:\s*\Kdocker\.io/.*' >> istio-images.txt \
-        && cat $ISTIO_PATH/samples/addons/extras/zipkin.yaml | grep -oP 'image:\s*\Kdocker\.io/.*' >> istio-images.txt
+        && cat $ISTIO_PATH/samples/addons/extras/zipkin.yaml | grep -oP 'image:\s*\Kdocker\.io/.*' >> istio-images.txt \
+        && cat $ISTIO_PATH/samples/bookinfo/platform/kube/bookinfo.yaml | grep -oP 'image:\s*\Kregistry\.istio\.io/.*' >> istio-images.txt \
+        && cat $ISTIO_PATH/samples/open-telemetry/otel.yaml | grep -oP 'image:\s*\Kdocker\.io/.*' >> istio-images.txt \
+        && cat $ISTIO_PATH/samples/open-telemetry/loki/otel.yaml | grep -oP 'image:\s*\Kdocker\.io/.*' >> istio-images.txt
 		
