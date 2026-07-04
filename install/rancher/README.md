@@ -1,10 +1,11 @@
 # rancher
-	
+
+## 离线资源
 	$ export RANCHER_VERSION=2.14.2
 	$ helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 	$ helm fetch rancher-stable/rancher --version=${RANCHER_VERSION}
 	
-	生成最小需求镜像清单
+	轻量化镜像清单
 	$ rm -f rancher-images.txt \
         && wget https://github.com/rancher/rancher/releases/download/v${RANCHER_VERSION}/rancher-images.txt \
         && sed -i '/hardened/d' rancher-images.txt \
