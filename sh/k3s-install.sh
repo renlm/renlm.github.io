@@ -387,7 +387,7 @@ fi
 {
   ln -sf /usr/local/helm-${HELM_VERSION} /usr/local/helm
   ln -sf /usr/local/helm/helm /usr/local/bin/helm
-  ln -sf /usr/local/istio-${INS_ISTIO_VERSION} /usr/local/istio
+  ln -sf /usr/local/istio-${ISTIO_VERSION} /usr/local/istio
   ln -sf /usr/local/istio/bin/istioctl /usr/local/bin/istioctl
   sed -i '$a export ISTIO_PATH=/usr/local/istio' ~/.bashrc
   sed -i '$a export PATH=$ISTIO_PATH/bin:$PATH' ~/.bashrc
@@ -449,7 +449,7 @@ if [ ! -f ${INSTALL_K3S_BIN} ] || [ "${MODE}" = PKG ]; then
   DOWNLOADS_FILE_CERT_MANAGER_TGZ=cert-manager-${CERT_MANAGER_VERSION}.tgz
   DOWNLOADS_FILE_RANCHER_TGZ=rancher-${RANCHER_VERSION}.tgz
   DOWNLOADS_FILE_RANCHER_YAML=rancher.yaml
-  DOWNLOADS_FILE_ISTIO_TAR_GZ=istio-${INS_ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz
+  DOWNLOADS_FILE_ISTIO_TAR_GZ=istio-${ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz
   DOWNLOADS_FILE_ISTIO_YAML=istio.yaml
   { # 下载资源
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_SH} ${INS_K3S_SH}
