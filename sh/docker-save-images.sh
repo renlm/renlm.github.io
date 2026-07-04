@@ -9,7 +9,7 @@ set -o noglob
 # $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | PLATFORM=linux/arm64 sh -s - -i moby/buildkit:buildx-stable-1 -i nginx:1.31.2-alpine -o tools
 # $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 #     sh -s - \
-#     --txt https://renlm.github.io/resources/cert-manager/1.20.2/cert-manager-images.txt \
+#     --txt https://renlm.github.io/resources/cert-manager/v1.20.2/cert-manager-images.txt \
 #     --txt https://renlm.github.io/resources/istio/1.30.2/istio-images.txt \
 #     --txt https://renlm.github.io/resources/rancher/2.14.2/rancher-images.txt \
 #     --output rancher-images-v2.14.2
