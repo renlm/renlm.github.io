@@ -13,7 +13,8 @@ set -o noglob
 # https://istio.io/latest/docs/setup/additional-setup/download-istio-release
 # https://github.com/istio/istio/releases
 RANCHER_VERSION=${RANCHER_VERSION:-"2.14.2"}
-RANCHER_INSTALL_INI="https://renlm.github.io/resources/rancher/${RANCHER_VERSION}/install.ini"
+INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
+RANCHER_INSTALL_INI="${INSTALL_URL}/resources/rancher/${RANCHER_VERSION}/install.ini"
 # 执行模式
 # INSTALL: 安装
 # PKG: 生成离线安装包
