@@ -165,3 +165,8 @@ $ istioctl version
 	卸载 Rancher
 	$ helm uninstall rancher -n cattle-system
 	
+### istio
+	https://istio.io/latest/docs/ambient/install/istioctl
+	$ istioctl version
+	$ istioctl install --set profile=ambient --skip-confirmation
+	
