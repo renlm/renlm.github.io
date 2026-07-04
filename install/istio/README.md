@@ -1,7 +1,7 @@
 	https://istio.io/latest/docs/ambient/overview
 	https://github.com/istio/istio/releases
 	$ istioctl manifest generate > $HOME/generated-manifest.yaml \
-        && cat $HOME/generated-manifest.yaml | grep -oP 'image:\s*"*\K[^"]*' > .istio-images.txt \
+        && cat $HOME/generated-manifest.yaml | grep -oP 'image:\s*"*\K[^"]*' | grep -v "{" > .istio-images.txt \
         && cat $ISTIO_PATH/samples/addons/grafana.yaml | grep -oP 'image:\s*"*\K[^"]*' >> .istio-images.txt \
         && cat $ISTIO_PATH/samples/addons/jaeger.yaml | grep -oP 'image:\s*"*\K[^"]*' >> .istio-images.txt \
         && cat $ISTIO_PATH/samples/addons/kiali.yaml | grep -oP 'image:\s*"*\K[^"]*' >> .istio-images.txt \
