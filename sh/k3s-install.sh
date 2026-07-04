@@ -12,17 +12,12 @@ set -o noglob
 # https://cert-manager.io/docs/installation/helm
 # https://istio.io/latest/docs/setup/additional-setup/download-istio-release
 # https://github.com/istio/istio/releases
-# [ 版本匹配 ] k3s: v1.34.8+k3s1, helm: v4.0.5, cert-manager: v1.20.2, rancher: v2.14.2, istio: 1.30.2
-INSTALL_SH=${INSTALL_SH:-"https://renlm.github.io/sh/k3s-install.sh"}
-INSTALL_K3S_VERSION=${INSTALL_K3S_VERSION:-"v1.34.8+k3s1"}
-INSTALL_HELM_VERSION=${INSTALL_HELM_VERSION:-"v4.0.5"}
-INSTALL_CERT_MANAGER_VERSION=${INSTALL_CERT_MANAGER_VERSION:-"v1.20.2"}
-INSTALL_RANCHER_VERSION=${INSTALL_RANCHER_VERSION:-"v2.14.2"}
-INSTALL_ISTIO_VERSION=${INSTALL_ISTIO_VERSION:-"1.30.2"}
-DOWNLOAD_RANCHER_VERSION=$(echo ${INSTALL_RANCHER_VERSION} | sed "s/v//g")
-DOWNLOAD_K3S_VERSION=$(echo ${INSTALL_K3S_VERSION} | sed "s/+/-/g")
+RANCHER_VERSION=${RANCHER_VERSION:-"2.14.2"}
+INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
 DOWNLOADER_URL=${DOWNLOADER_URL:-"https://oss.renlm.cn"}
 DOWNLOAD_SKIP=${DOWNLOAD_SKIP:-false}
+RANCHER_VERSIONS_INI="${INSTALL_URL}/resources/rancher/${RANCHER_VERSION}/versions.ini"
+K3S_INSTALL_SH="${INSTALL_URL}/sh/k3s-install.sh"
 # 执行模式
 # INSTALL: 安装
 # PKG: 生成离线安装包
@@ -467,7 +462,7 @@ if [ ! -f ${INSTALL_K3S_BIN} ] || [ "${MODE}" = PKG ]; then
   DOWNLOADS_FILE_RANCHER_YAML=/rancher/rancher.yaml
   DOWNLOADS_FILE_ISTIO=/istio/${INSTALL_ISTIO_VERSION}/istio-${INSTALL_ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz
   { # 下载资源
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_SH} ${INSTALL_SH}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_SH} ${K3S_INSTALL_SH}
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_HELM_BIN} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_HELM_BIN}
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_BIN} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_K3S_BIN}
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_IMAGES} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_K3S_IMAGES}
