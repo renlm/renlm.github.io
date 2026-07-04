@@ -384,7 +384,7 @@ fi
   printf "[ ${_GREEN_}启动服务${_NC_} ] ${SYSTEM_NAME}\n"
 }
 {
-  ln -sf /usr/local/helm-${HELM_VERSION} /usr/local/helm
+  ln -sf /usr/local/helm-${INS_HELM_VERSION} /usr/local/helm
   ln -sf /usr/local/helm/helm /usr/local/bin/helm
   ln -sf /usr/local/istio-${INSTALL_ISTIO_VERSION} /usr/local/istio
   ln -sf /usr/local/istio/bin/istioctl /usr/local/bin/istioctl
@@ -408,12 +408,16 @@ fi
 
 install_ini() {
   download ${DOWNLOADS_ROOT}/.install.ini ${INSTALL_INI}
+  echo > ${DOWNLOADS_ROOT}/install.ini
   while IFS= read -r line; do
     var_eq_num=$(echo $line | tr -cd "=" | wc -c)
     if [ $var_eq_num -eq 1 ]; then
       line_key=$(echo $line | cut -d "=" -f1)
       line_val=$(echo $line | cut -d "=" -f2)
-      export ${line_key}=$(eval "echo ${line_val} | sed 's/\\$/$/g'")
+      line_val=$(eval "echo ${line_val} | sed 's/\\$/$/g'")
+      echo "export ${line_key}=${line_val}" >> ~/.bashrc
+      echo "${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
+      export ${line_key}=${line_val}
     fi
   done < ${DOWNLOADS_ROOT}/.install.ini
 }
@@ -433,29 +437,31 @@ else
 fi
 if [ ! -f ${INSTALL_K3S_BIN} ] || [ "${MODE}" = PKG ]; then
   install_ini
-  DOWNLOADS_FILE_SH=install.sh
-  DOWNLOADS_FILE_HELM_BIN=helm/${HELM_VERSION}/helm-${HELM_VERSION}-linux-${ARCH_ALIAS}.tar.gz
-  DOWNLOADS_FILE_K3S_BIN=k3s/${K3S_VERSION_URI}/k3s-${ARCH_ALIAS}
-  DOWNLOADS_FILE_K3S_IMAGES=k3s/${K3S_VERSION_URI}/k3s-airgap-images-${ARCH_ALIAS}.tar
-  DOWNLOADS_FILE_CERT_MANAGER=/cert-manager/${CERT_MANAGER_VERSION}/cert-manager-${CERT_MANAGER_VERSION}.tgz
-  DOWNLOADS_FILE_RANCHER=/rancher/${RANCHER_VERSION}/rancher-${RANCHER_VERSION}.tgz
-  DOWNLOADS_FILE_RANCHER_YAML=/rancher/rancher.yaml
-  DOWNLOADS_FILE_ISTIO=/istio/${INSTALL_ISTIO_VERSION}/istio-${INSTALL_ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz
+  DOWNLOADS_FILE_K3S_SH=install.sh
+  DOWNLOADS_FILE_HELM_TAR_GZ=helm/${INS_HELM_VERSION}/helm-${INS_HELM_VERSION}-linux-${ARCH_ALIAS}.tar.gz
+  DOWNLOADS_FILE_K3S_BIN=k3s/${INS_K3S_VERSION_}/k3s-${ARCH_ALIAS}
+  DOWNLOADS_FILE_K3S_IMAGES=k3s/${INS_K3S_VERSION_}/k3s-airgap-images-${ARCH_ALIAS}.tar
+  DOWNLOADS_FILE_CERT_MANAGER=cert-manager-${INS_CERT_MANAGER_VERSION}.tgz
+  DOWNLOADS_FILE_RANCHER_TGZ=rancher-${INS_RANCHER_VERSION}.tgz
+  DOWNLOADS_FILE_RANCHER_YAML=rancher.yaml
+  DOWNLOADS_FILE_ISTIO=istio-${INS_ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz
+  DOWNLOADS_FILE_ISTIO_YAML=istio.yaml
   { # 下载资源
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_SH} ${K3S_INSTALL_SH}
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_HELM_BIN} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_HELM_BIN}
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_BIN} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_K3S_BIN}
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_IMAGES} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_K3S_IMAGES}
-    download ${DOWNLOADS_ROOT}/cert-manager-${CERT_MANAGER_VERSION}.tgz ${DOWNLOADER_URL}/${DOWNLOADS_FILE_CERT_MANAGER}
-    download ${DOWNLOADS_ROOT}/rancher-${RANCHER_VERSION}.tgz ${DOWNLOADER_URL}/${DOWNLOADS_FILE_RANCHER}
-    download ${DOWNLOADS_ROOT}/rancher.yaml ${DOWNLOADER_URL}/${DOWNLOADS_FILE_RANCHER_YAML}
-    download ${DOWNLOADS_ROOT}/istio-${INSTALL_ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz ${DOWNLOADER_URL}/${DOWNLOADS_FILE_ISTIO}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_SH} ${INS_K3S_SH}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_HELM_TAR_GZ} ${_INS_HELM_TAR_GZ_}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_BIN} ${_INS_K3S_BIN_}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_IMAGES} ${_INS_K3S_IMAGES_}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_CERT_MANAGER} ${INS_CERT_MANAGER_TGZ}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_RANCHER_TGZ} ${INS_RANCHER_TGZ}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_RANCHER_YAML} ${INS_RANCHER_YAML}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_ISTIO} ${_INS_ISTIO_TAR_GZ_}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_ISTIO_YAML} ${INS_ISTIO_YAML}
   }
   # 安装校验
   if [ "${MODE}" = INSTALL ]; then
     kernel_parameter_adjustment
     mkdir -p ${INSTALL_K3S_IMAGES}
-    tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_HELM_BIN} -C /usr/local --transform="s/linux-${ARCH_ALIAS}/helm-${HELM_VERSION}/g"
+    tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_HELM_TAR_GZ} -C /usr/local --transform="s/linux-${ARCH_ALIAS}/helm-${INS_HELM_VERSION}/g"
     tar -zxf ${DOWNLOADS_ROOT}/istio-${INSTALL_ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz -C /usr/local
     cp ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_BIN} ${INSTALL_K3S_BIN}
     cp ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_IMAGES} ${INSTALL_K3S_IMAGES}
