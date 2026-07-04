@@ -3,7 +3,7 @@
 	$ helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 	$ helm fetch rancher-stable/rancher --version=${RANCHER_VERSION}
 	
-	轻量化镜像清单
+## 镜像清单
 	$ wget -O rancher-images.txt \
         https://github.com/rancher/rancher/releases/download/v${RANCHER_VERSION}/rancher-images.txt \
         && sed -i \
@@ -38,7 +38,15 @@
              -e '/nginx/d' \
              -e '/-k3s/d' \
              rancher-images.txt
-			 
+    
+	https://renlm.github.io/install/rancher/2.14.2/install.ini
+	$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
+        sh -s - \
+        --txt https://renlm.github.io/install/cert-manager/v1.20.2/cert-manager-images.txt \
+        --txt https://renlm.github.io/install/rancher/2.14.2/rancher-images.txt \
+        --txt https://renlm.github.io/install/istio/1.30.2/istio-images.txt \
+        --output rancher-images-v2.14.2
+		
 ## 一键安装
 	锚定 rancher 版本
 	$ export RANCHER_VERSION=2.14.2
