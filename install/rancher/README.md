@@ -145,7 +145,7 @@ $ istioctl version
 	以 NodePort 映射 Rancher 服务到 30080 端口
 	Rancher 服务的 80 端口默认会进行 302 重定向，当 X-Forwarded-Proto 为 https 时停止
 	$ kubectl apply -f k3s-install/rancher.yaml
-	$ curl -i -HX-Forwarded-Proto:https http://localhost:30080/dashboard
+	$ curl -i -HX-Forwarded-Proto:https http://localhost:30080/dashboard/
 	
 	卸载 Rancher
 	$ helm uninstall rancher -n cattle-system
