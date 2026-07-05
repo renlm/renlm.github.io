@@ -65,11 +65,27 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 
 ```
 https://renlm.github.io/install/rancher/2.14.2/install.ini
-https://oss.renlm.cn/docker/images/rancher-images-v2.14.2.tar.gz
+https://oss.renlm.cn/docker/images/cert-manager-v1.20.2.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
     --txt https://renlm.github.io/install/cert-manager/v1.20.2/cert-manager-images.txt \
-    --txt https://renlm.github.io/install/rancher/2.14.2/rancher-images.txt \
+    --output cert-manager-v1.20.2
+```
+
+```
+https://renlm.github.io/install/rancher/2.14.2/install.ini
+https://oss.renlm.cn/docker/images/istio-1.30.2.tar.gz
+$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
+    sh -s - \
     --txt https://renlm.github.io/install/istio/1.30.2/istio-images.txt \
+    --output istio-1.30.2
+```
+
+```
+https://renlm.github.io/install/rancher/2.14.2/install.ini
+https://oss.renlm.cn/docker/images/rancher-images-v2.14.2.tar.gz
+$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
+    sh -s - \
+    --txt https://renlm.github.io/install/rancher/2.14.2/rancher-images.txt \
     --output rancher-images-v2.14.2
 ```
