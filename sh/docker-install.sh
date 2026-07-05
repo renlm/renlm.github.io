@@ -94,6 +94,7 @@ if [ "$ARCH" = auto ] || [ "$ARCH" = x86_64 ] || [ "$ARCH" = aarch64 ]; then
   {
     [ "$NOT_INNER_SH" = true ] && info "ARCH: $ARCH" || true
     [ "$NOT_INNER_SH" = true ] && info "ARCH_ALIAS: $ARCH_ALIAS" || true
+    [ "$NOT_INNER_SH" = true ] && info "ARCH_ALIAS_UPPER: $ARCH_ALIAS_UPPER" || true
   }
 else
   fatal "Unknown ARCH: $ARCH, auto or x86_64 or aarch64"

@@ -132,6 +132,7 @@ if [ "$ARCH" = auto ] || [ "$ARCH" = x86_64 ] || [ "$ARCH" = aarch64 ]; then
   {
     info "ARCH: $ARCH"
     info "ARCH_ALIAS: $ARCH_ALIAS"
+    info "ARCH_ALIAS_UPPER: $ARCH_ALIAS_UPPER"
   }
 else
   fatal "Unknown ARCH: $ARCH, auto or x86_64 or aarch64"
