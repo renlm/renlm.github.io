@@ -150,7 +150,7 @@ install_ini() {
       line_val=$(eval echo ${line_val} | sed "s/\\\$/\$/g")
       echo "${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
       export ${line_key}=${line_val}
-      if [ "$line_key" = DOCKER_VERSION ] || [ "$line_key" = DOCKER_BUILDX_VERSION ] || [ "$line_key" = DOCKER_COMPOSE_VERSION ]; then
+      if [ "$line_key" = REGISTRY_VERSION ]; then
         echo "export ${line_key}=${line_val}" >> ~/.bashrc
       fi
     else
@@ -170,6 +170,7 @@ else
   rm -fr ${DOWNLOADS_ROOT}
 fi
 if [ "${MODE}" = PKG ]; then
+  install_ini
   DOWNLOADS_FILE_REGISTRY_SH=install.sh
   DOWNLOADS_FILE_REGISTRY_IMAGES_TAR=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}.tar.gz
   download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_SH} ${INS_REGISTRY_SH}
@@ -198,10 +199,11 @@ else
   fi
 
   # 启动registry
-  TOOLS_IMAGES_TAR=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}
-  download ${DOWNLOADS_ROOT}/${TOOLS_IMAGES_TAR}.tar.gz ${DOWNLOADER_URL}/${TOOLS_IMAGES_TAR}.tar.gz
-  tar -zxf ${DOWNLOADS_ROOT}/${TOOLS_IMAGES_TAR}.tar.gz -C ${DOWNLOADS_ROOT}/docker/images
-  sh ${DOWNLOADS_ROOT}/${TOOLS_IMAGES_TAR}/docker-load-images.sh
+  install_ini
+  DOWNLOADS_FILE_REGISTRY_IMAGES=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}
+  download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz ${_INS_REGISTRY_IMAGES_TAR_}
+  tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz -C ${DOWNLOADS_ROOT}/docker/images
+  sh ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}/docker-load-images.sh
   if [ -f ${REGISTRY_HOME}/docker-compose.yml ]; then
     warn "服务已存在：${REGISTRY_HOME}/docker-compose.yml"
   else
