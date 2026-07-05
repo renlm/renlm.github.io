@@ -3,15 +3,6 @@ set -e
 set -o noglob
 
 ########################################################################
-# https://get.k3s.io
-# https://docs.k3s.io/zh/installation/configuration
-# https://www.suse.com/suse-rancher/support-matrix/all-supported-versions/rancher-v2-14-2
-# https://github.com/k3s-io/k3s/releases
-# https://helm.sh/docs/topics/version_skew
-# https://github.com/helm/helm/releases
-# https://cert-manager.io/docs/installation/helm
-# https://istio.io/latest/docs/setup/additional-setup/download-istio-release
-# https://github.com/istio/istio/releases
 ### 锚定 rancher 版本
 RANCHER_VERSION=${RANCHER_VERSION:-"2.14.2"}
 INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}

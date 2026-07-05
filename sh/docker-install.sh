@@ -3,14 +3,7 @@ set -e
 set -o noglob
 
 ########################################################################
-# https://download.docker.com/linux/static/stable
-# https://github.com/docker/buildx/releases
-# https://github.com/docker/compose/releases
-# https://github.com/moby/moby/blob/docker-v29.4.3/contrib/init/systemd/docker.service
-# https://github.com/moby/moby/blob/docker-v29.4.3/contrib/init/systemd/docker.socket
-# https://github.com/containerd/containerd/blob/v2.2.3/containerd.service
 ### 锚定 docker 版本
-# 从 github releases 页面 Dependency Changes 中查看三者的版本匹配关系
 DOCKER_VERSION=${DOCKER_VERSION:-"29.4.3"}
 INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
 INSTALL_INI="${INSTALL_URL}/install/docker/${DOCKER_VERSION}/install.ini"
