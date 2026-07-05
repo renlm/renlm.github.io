@@ -17,6 +17,14 @@
 	$ cat docker-registry/install.sh | DOWNLOAD_SKIP=true DOCKER_ROOT=/data DOCKER_IPTABLES=true sh
 	$ cat /data/deploy/registry/.auth_htpasswd
 	$ docker login --username=registry@local http://registry.local:5000
+	
+## Nginx代理访问
+	[ {{LOCAL_IP}} ] 内置变量: 宿主机Ip
+	$ curl -sfL https://renlm.github.io/sh/nginx-install.sh | \
+        sh -s - \
+        --acme registry.renlm.cn=http://{{LOCAL_IP}}:5000 \
+        --acme istio.renlm.cn=http://{{LOCAL_IP}}:5000 \
+        --acme rancher.renlm.cn=http://{{LOCAL_IP}}:30080
 
 ## 导入离线镜像包
 	$ wget https://oss.renlm.cn/docker/images/rancher-images-v2.14.2.tar.gz
