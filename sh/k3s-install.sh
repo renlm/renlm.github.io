@@ -416,7 +416,10 @@ install_ini() {
       echo "${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
       export ${line_key}=${line_val}
       if [ "$line_key" = HELM_VERSION ] || [ "$line_key" = INS_K3S_VERSION ] || [ "$line_key" = CERT_MANAGER_VERSION ] || [ "$line_key" = RANCHER_VERSION ] || [ "$line_key" = ISTIO_VERSION ]; then
-        echo "export ${line_key}=${line_val}" >> ~/.bashrc
+        line_bashrc_num=$(grep "^export ${line_key}=${line_val}$" ~/.bashrc | wc -l || true)
+        if [ $line_bashrc_num -eq 0 ]; then
+          echo "export ${line_key}=${line_val}" >> ~/.bashrc
+        fi
       fi
     else
       echo "${line}" >> ${DOWNLOADS_ROOT}/install.ini
