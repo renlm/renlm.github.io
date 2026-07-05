@@ -14,5 +14,6 @@ $ istioctl manifest generate > $HOME/generated-manifest.yaml \
     && cat $ISTIO_PATH/samples/bookinfo/platform/kube/bookinfo.yaml | grep -oP 'image:\s*"*\K[^"]*' >> .istio-images.txt \
     && cat $ISTIO_PATH/samples/open-telemetry/otel.yaml | grep -oP 'image:\s*"*\K[^"]*' >> .istio-images.txt \
     && cat $ISTIO_PATH/samples/open-telemetry/loki/otel.yaml | grep -oP 'image:\s*"*\K[^"]*' >> .istio-images.txt \
+    && echo "registry.istio.io/release/install-cni:${ISTIO_VERSION}-distroless" >> .istio-images.txt \
     && sort .istio-images.txt | uniq > istio-images.txt
 ```

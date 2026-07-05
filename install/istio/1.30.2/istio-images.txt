@@ -17,5 +17,6 @@ registry.istio.io/release/examples-bookinfo-ratings-v1:1.20.3
 registry.istio.io/release/examples-bookinfo-reviews-v1:1.20.3
 registry.istio.io/release/examples-bookinfo-reviews-v2:1.20.3
 registry.istio.io/release/examples-bookinfo-reviews-v3:1.20.3
+registry.istio.io/release/install-cni:1.30.2-distroless
 registry.istio.io/release/pilot:1.30.2
 registry.istio.io/release/proxyv2:1.30.2
