@@ -27,48 +27,41 @@
         --acme rancher.renlm.cn=http://{{LOCAL_IP}}:30080
 
 ## 导入离线镜像包
-	$ wget https://oss.renlm.cn/docker/images/rancher-images-v2.14.2.tar.gz
-	$ tar -zxvf rancher-images-v2.14.2.tar.gz
-	$ TAG_ENABLE=true INSECURE_REGISTRY=true TAG_REGISTRY=registry.local:5000 sh rancher-images-v2.14.2/docker-load-images.sh
+	$ wget https://oss.renlm.cn/docker/images/rancher-images-all-v2.14.2.tar.gz
+	$ tar -zxvf rancher-images-all-v2.14.2.tar.gz
+	$ TAG_ENABLE=true INSECURE_REGISTRY=true TAG_REGISTRY=registry.local:5000 sh rancher-images-all-v2.14.2/docker-load-images.sh
 	
 ## 生成离线镜像包
 
 ```
+$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | PLATFORM=linux/amd64 sh -s - -i registry:3.1.1 -i httpd:2 -o registry-3.1.1
 $ ossutil cp registry-3.1.1-amd64.tar.gz oss://renlm-github-io/docker/images/
+$ wget https://oss.renlm.cn/docker/images/registry-3.1.1-amd64.tar.gz
+$ tar -zxvf registry-3.1.1-amd64.tar.gz
+$ sh registry-3.1.1-amd64/docker-load-images.sh
+
+$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | PLATFORM=linux/arm64 sh -s - -i registry:3.1.1 -i httpd:2 -o registry-3.1.1
 $ ossutil cp registry-3.1.1-arm64.tar.gz oss://renlm-github-io/docker/images/
-https://oss.renlm.cn/docker/images/registry-3.1.1-amd64.tar.gz
-https://oss.renlm.cn/docker/images/registry-3.1.1-arm64.tar.gz
-$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
-    PLATFORM=linux/amd64 sh -s - \
-    -i registry:3.1.1 \
-    -i httpd:2 \
-    -o registry-3.1.1
-$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
-    PLATFORM=linux/arm64 sh -s - \
-    -i registry:3.1.1 \
-    -i httpd:2 \
-    -o registry-3.1.1
+$ wget https://oss.renlm.cn/docker/images/registry-3.1.1-arm64.tar.gz
+$ tar -zxvf registry-3.1.1-arm64.tar.gz
+$ sh registry-3.1.1-arm64/docker-load-images.sh
 ```
 
 ```
+$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | PLATFORM=linux/amd64 sh -s - -i moby/buildkit:buildx-stable-1 -i nginx:1.31.2-alpine -o tools
 $ ossutil cp tools-amd64.tar.gz oss://renlm-github-io/docker/images/
+$ wget https://oss.renlm.cn/docker/images/tools-amd64.tar.gz
+$ tar -zxvf tools-amd64.tar.gz
+$ sh tools-amd64/docker-load-images.sh
+
+$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | PLATFORM=linux/arm64 sh -s - -i moby/buildkit:buildx-stable-1 -i nginx:1.31.2-alpine -o tools
 $ ossutil cp tools-arm64.tar.gz oss://renlm-github-io/docker/images/
-https://oss.renlm.cn/docker/images/tools-amd64.tar.gz
-https://oss.renlm.cn/docker/images/tools-arm64.tar.gz
-$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
-    PLATFORM=linux/amd64 sh -s - \
-    -i moby/buildkit:buildx-stable-1 \
-    -i nginx:1.31.2-alpine \
-    -o tools
-$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
-    PLATFORM=linux/arm64 sh -s - \
-    -i moby/buildkit:buildx-stable-1 \
-    -i nginx:1.31.2-alpine \
-    -o tools
+$ wget https://oss.renlm.cn/docker/images/tools-arm64.tar.gz
+$ tar -zxvf tools-arm64.tar.gz
+$ sh tools-arm64/docker-load-images.sh
 ```
 
 ```
-$ ossutil cp cert-manager-v1.20.2.tar.gz oss://renlm-github-io/docker/images/
 https://renlm.github.io/install/rancher/2.14.2/install.ini
 https://oss.renlm.cn/docker/images/cert-manager-v1.20.2.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
@@ -78,7 +71,6 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 ```
 
 ```
-$ ossutil cp istio-1.30.2.tar.gz oss://renlm-github-io/docker/images/
 https://renlm.github.io/install/rancher/2.14.2/install.ini
 https://oss.renlm.cn/docker/images/istio-1.30.2.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
@@ -88,7 +80,6 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 ```
 
 ```
-$ ossutil cp rancher-images-v2.14.2.tar.gz oss://renlm-github-io/docker/images/
 https://renlm.github.io/install/rancher/2.14.2/install.ini
 https://oss.renlm.cn/docker/images/rancher-images-v2.14.2.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
