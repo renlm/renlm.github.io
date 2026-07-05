@@ -34,6 +34,8 @@
 ## 生成离线镜像包
 
 ```
+https://oss.renlm.cn/docker/images/registry-3.1.1-amd64.tar.gz
+https://oss.renlm.cn/docker/images/registry-3.1.1-arm64.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     PLATFORM=linux/amd64 sh -s - \
     -i registry:3.1.1 \
@@ -47,6 +49,8 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 ```
 
 ```
+https://oss.renlm.cn/docker/images/tools-amd64.tar.gz
+https://oss.renlm.cn/docker/images/tools-arm64.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     PLATFORM=linux/amd64 sh -s - \
     -i moby/buildkit:buildx-stable-1 \
@@ -61,6 +65,7 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 
 ```
 https://renlm.github.io/install/rancher/2.14.2/install.ini
+https://oss.renlm.cn/docker/images/rancher-images-v2.14.2.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
     --txt https://renlm.github.io/install/cert-manager/v1.20.2/cert-manager-images.txt \
