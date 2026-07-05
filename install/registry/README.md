@@ -17,6 +17,11 @@
 	$ cat docker-registry/install.sh | DOWNLOAD_SKIP=true DOCKER_ROOT=/data DOCKER_IPTABLES=true sh
 	$ cat /data/deploy/registry/.auth_htpasswd
 	$ docker login --username=registry@local http://registry.local:5000
+
+## 导入离线镜像包
+	$ wget https://renlm-github-io.oss-cn-beijing.aliyuncs.com/docker/images/rancher-images-v2.14.2.tar.gz
+	$ tar -zxvf rancher-images-v2.14.2.tar.gz
+	$ sh rancher-images-v2.14.2/docker-load-images.sh
 	
 ## 生成离线镜像包
 	$ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
