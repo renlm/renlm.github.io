@@ -9,19 +9,17 @@ set -o noglob
 # https://github.com/moby/moby/blob/docker-v29.4.3/contrib/init/systemd/docker.service
 # https://github.com/moby/moby/blob/docker-v29.4.3/contrib/init/systemd/docker.socket
 # https://github.com/containerd/containerd/blob/v2.2.3/containerd.service
+### 锚定 docker 版本
 # 从 github releases 页面 Dependency Changes 中查看三者的版本匹配关系
-# [ 版本匹配 ] docker: 29.4.3, buildx: 0.34.1, compose: 5.1.3
-INSTALL_SH=${INSTALL_SH:-"https://renlm.github.io/sh/docker-install.sh"}
+DOCKER_VERSION=${DOCKER_VERSION:-"29.4.3"}
+INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
+INSTALL_INI="${INSTALL_URL}/install/docker/${DOCKER_VERSION}/install.ini"
+DOWNLOAD_SKIP=${DOWNLOAD_SKIP:-false}
 DOCKER_ROOT=${DOCKER_ROOT:-"/data"}
 DOCKER_IPTABLES=${DOCKER_IPTABLES:-true}
 DOCKER_IP6TABLES=${DOCKER_IP6TABLES:-false}
 DOCKER_DATA_DIR=${DOCKER_DATA_DIR:-"${DOCKER_ROOT}/docker"}
 CONTAINERD_DATA_DIR=${CONTAINERD_DATA_DIR:-"${DOCKER_ROOT}/containerd"}
-INSTALL_DOCKER_VERSION=${INSTALL_DOCKER_VERSION:-"29.4.3"}
-INSTALL_BUILDX_VERSION=${INSTALL_BUILDX_VERSION:-"0.34.1"}
-INSTALL_COMPOSE_VERSION=${INSTALL_COMPOSE_VERSION:-"5.1.3"}
-DOWNLOADER_URL=${DOWNLOADER_URL:-"https://oss.renlm.cn"}
-DOWNLOAD_SKIP=${DOWNLOAD_SKIP:-false}
 # 执行模式
 # INSTALL: 安装
 # PKG: 生成离线安装包
@@ -101,9 +99,11 @@ if [ "$ARCH" = auto ] || [ "$ARCH" = x86_64 ] || [ "$ARCH" = aarch64 ]; then
   fi
   if [ "$ARCH" = aarch64 ]; then
     ARCH_ALIAS=arm64
+    ARCH_ALIAS_UPPER=ARM64
   fi
   if [ "$ARCH" = x86_64 ]; then
     ARCH_ALIAS=amd64
+    ARCH_ALIAS_UPPER=AMD64
   fi
   {
     [ "$NOT_INNER_SH" = true ] && info "ARCH: $ARCH" || true
@@ -394,6 +394,28 @@ fi
 }
 }
 
+install_ini() {
+  INSTALL_TIME=$(date +"%Y-%m-%d %H:%M:%S.%N")
+  download ${DOWNLOADS_ROOT}/.install.ini ${INSTALL_INI}
+  echo "# ${INSTALL_TIME}" > ${DOWNLOADS_ROOT}/install.ini
+  while IFS= read -r line; do
+    var_eq_num=$(echo $line | tr -cd "=" | wc -c)
+    if [ $var_eq_num -eq 1 ]; then
+      line_key=$(echo $line | cut -d "=" -f1)
+      line_val=$(echo $line | cut -d "=" -f2)
+      line_val=$(echo ${line_val} | sed "s|\${ARCH_ALIAS_UPPER}|${ARCH_ALIAS_UPPER}|g")
+      line_val=$(eval echo ${line_val} | sed "s/\\\$/\$/g")
+      echo "${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
+      export ${line_key}=${line_val}
+      if [ "$line_key" = DOCKER_VERSION ] || [ "$line_key" = DOCKER_BUILDX_VERSION ] || [ "$line_key" = DOCKER_COMPOSE_VERSION ]; then
+        echo "export ${line_key}=${line_val}" >> ~/.bashrc
+      fi
+    else
+      echo "${line}" >> ${DOWNLOADS_ROOT}/install.ini
+    fi
+  done < ${DOWNLOADS_ROOT}/.install.ini
+}
+
 # [ aarch64 | x86_64 ]
 INSTALL_DOCKER_ROOT=/usr/bin
 INSTALL_DOCKER_BIN=${INSTALL_DOCKER_ROOT}/docker
@@ -409,26 +431,26 @@ else
   rm -fr ${DOWNLOADS_ROOT}
 fi
 if [ ! -f ${INSTALL_DOCKER_BIN} ] || [ "${MODE}" = PKG ]; then
-  DOWNLOADS_FILE_SH=install.sh
-  DOWNLOADS_FILE_DOCKER_BIN=docker/${INSTALL_DOCKER_VERSION}/${ARCH}/docker-${INSTALL_DOCKER_VERSION}.tgz
-  DOWNLOADS_FILE_BUILDX_BIN=docker/buildx/${INSTALL_BUILDX_VERSION}/buildx-v${INSTALL_BUILDX_VERSION}.linux-${ARCH_ALIAS}
-  DOWNLOADS_FILE_COMPOSE_BIN=docker/compose/${INSTALL_COMPOSE_VERSION}/docker-compose-linux-${ARCH}
-  TOOLS_IMAGES_TAR=docker/images/tools-${ARCH_ALIAS}.tar.gz
+  DOWNLOADS_FILE_DOCKER_SH=install.sh
+  DOWNLOADS_FILE_DOCKER_TGZ=docker/${DOCKER_VERSION}/${ARCH}/docker-${DOCKER_VERSION}.tgz
+  DOWNLOADS_FILE_DOCKER_BUILDX_BIN=docker/buildx/${DOCKER_BUILDX_VERSION}/buildx-v${DOCKER_BUILDX_VERSION}.linux-${ARCH_ALIAS}
+  DOWNLOADS_FILE_DOCKER_COMPOSE_BIN=docker/compose/${DOCKER_COMPOSE_VERSION}/docker-compose-linux-${ARCH}
+  DOWNLOADS_FILE_TOOLS_IMAGES_TAR=docker/images/tools-${ARCH_ALIAS}.tar.gz
   { # 下载资源
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_SH} ${INSTALL_SH}
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_DOCKER_BIN} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_DOCKER_BIN}
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_BUILDX_BIN} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_BUILDX_BIN}
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_COMPOSE_BIN} ${DOWNLOADER_URL}/${DOWNLOADS_FILE_COMPOSE_BIN}
-    download ${DOWNLOADS_ROOT}/${TOOLS_IMAGES_TAR} ${DOWNLOADER_URL}/${TOOLS_IMAGES_TAR}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_DOCKER_SH} ${INS_DOCKER_SH}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_DOCKER_TGZ} ${_INS_DOCKER_TGZ_}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_DOCKER_BUILDX_BIN} ${_INS_DOCKER_BUILDX_BIN_}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_DOCKER_COMPOSE_BIN} ${_INS_DOCKER_COMPOSE_BIN_}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_TOOLS_IMAGES_TAR} ${_INS_TOOLS_IMAGES_TAR_}
   }
   # 安装校验
   if [ "${MODE}" = INSTALL ]; then
     kernel_parameter_adjustment
     mkdir -p /usr/libexec/docker/cli-plugins
     tar -zxf ${DOWNLOADS_ROOT}/${TOOLS_IMAGES_TAR} -C ${DOWNLOADS_ROOT}/docker/images
-    tar -zxf ${DOWNLOADS_ROOT}/docker/${INSTALL_DOCKER_VERSION}/${ARCH}/docker-${INSTALL_DOCKER_VERSION}.tgz --strip-components=1 -C ${INSTALL_DOCKER_ROOT}
-    cp ${DOWNLOADS_ROOT}/docker/buildx/${INSTALL_BUILDX_VERSION}/buildx-v${INSTALL_BUILDX_VERSION}.linux-${ARCH_ALIAS} /usr/libexec/docker/cli-plugins/docker-buildx
-    cp ${DOWNLOADS_ROOT}/docker/compose/${INSTALL_COMPOSE_VERSION}/docker-compose-linux-${ARCH} /usr/libexec/docker/cli-plugins/docker-compose
+    tar -zxf ${DOWNLOADS_ROOT}/docker/${DOCKER_VERSION}/${ARCH}/docker-${DOCKER_VERSION}.tgz --strip-components=1 -C ${INSTALL_DOCKER_ROOT}
+    cp ${DOWNLOADS_ROOT}/docker/buildx/${DOCKER_BUILDX_VERSION}/buildx-v${DOCKER_BUILDX_VERSION}.linux-${ARCH_ALIAS} /usr/libexec/docker/cli-plugins/docker-buildx
+    cp ${DOWNLOADS_ROOT}/docker/compose/${DOCKER_COMPOSE_VERSION}/docker-compose-linux-${ARCH} /usr/libexec/docker/cli-plugins/docker-compose
     ln -sf /usr/libexec/docker/cli-plugins/docker-compose ${INSTALL_DOCKER_ROOT}/docker-compose
     ln -sf /usr/libexec/docker/cli-plugins/docker-buildx ${INSTALL_DOCKER_ROOT}/docker-buildx
     chmod +x ${INSTALL_DOCKER_ROOT}/docker-compose
