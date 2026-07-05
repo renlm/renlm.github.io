@@ -183,13 +183,15 @@ if [ "${MODE}" = PKG ]; then
   info "离线安装 - 第1步：上传离线安装包 ${DOWNLOADS_BASENAME}.${ARCH}.tar.gz"
   info "离线安装 - 第2步：解压离线安装包 tar -zxvf ${DOWNLOADS_BASENAME}.${ARCH}.tar.gz"
   info "\$ cat ${DOWNLOADS_BASENAME}/install.sh | DOWNLOAD_SKIP=true DOCKER_ROOT=/data DOCKER_IPTABLES=true sh"
+elif [ -f ${REGISTRY_HOME}/docker-compose.yml ]; then
+  warn "服务已存在：${REGISTRY_HOME}/docker-compose.yml"
 # 安装服务
 else
+  install_ini
   # 安装Docker
   if which docker > /dev/null 2>&1; then
     printf "[ ${_YELLOW_}已安装${_NC_} ] $(which docker)\n"
   else
-    install_ini
     # 离线模式
     if $DOWNLOAD_SKIP; then
       tar -zxf ${DOWNLOADS_BASENAME}/docker-install.${ARCH}.tar.gz
@@ -200,21 +202,20 @@ else
     fi
   fi
 
+  # 加载镜像
+  DOWNLOADS_FILE_REGISTRY_IMAGES=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}
+  download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz ${_INS_REGISTRY_IMAGES_TAR_}
+  tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz -C ${DOWNLOADS_ROOT}/docker/images
+  sh ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}/docker-load-images.sh
+  
   # 启动registry
-  if [ -f ${REGISTRY_HOME}/docker-compose.yml ]; then
-    warn "服务已存在：${REGISTRY_HOME}/docker-compose.yml"
-  else
-    mkdir -p ${REGISTRY_HOME}
-    DOWNLOADS_FILE_REGISTRY_IMAGES=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}
-    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz ${_INS_REGISTRY_IMAGES_TAR_}
-    tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz -C ${DOWNLOADS_ROOT}/docker/images
-    sh ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}/docker-load-images.sh
-    echo "127.0.0.1 registry.local" >> /etc/hosts
-    DEFAULT_HTPASSWD=$(head -c 32 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')
-    docker run --rm --entrypoint htpasswd httpd:2 -b -nBC12 ${REGISTRY_USER} ${DEFAULT_HTPASSWD} > ${REGISTRY_HOME}/auth_htpasswd
-    printf "[ ${_YELLOW_}查看${_NC_} ] $ cat ${REGISTRY_HOME}/.auth_htpasswd\n"
-    printf "[ ${_YELLOW_}登录${_NC_} ] $ docker login --username=${REGISTRY_USER} http://registry.local:${REGISTRY_PORT}\n"
-    cat <<EOF | tee ${REGISTRY_HOME}/.auth_htpasswd >/dev/null
+  mkdir -p ${REGISTRY_HOME}
+  echo "127.0.0.1 registry.local" >> /etc/hosts
+  DEFAULT_HTPASSWD=$(head -c 32 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')
+  docker run --rm --entrypoint htpasswd httpd:2 -b -nBC12 ${REGISTRY_USER} ${DEFAULT_HTPASSWD} > ${REGISTRY_HOME}/auth_htpasswd
+  printf "[ ${_YELLOW_}查看${_NC_} ] $ cat ${REGISTRY_HOME}/.auth_htpasswd\n"
+  printf "[ ${_YELLOW_}登录${_NC_} ] $ docker login --username=${REGISTRY_USER} http://registry.local:${REGISTRY_PORT}\n"
+  cat <<EOF | tee ${REGISTRY_HOME}/.auth_htpasswd >/dev/null
 [registry]
 Username=${REGISTRY_USER}
 Secret=${DEFAULT_HTPASSWD}
@@ -222,7 +223,7 @@ registry-mirrors=["http://registry.local:${REGISTRY_PORT}"]
 insecure-registries=["registry.local:${REGISTRY_PORT}"]
 
 EOF
-    cat <<EOF | tee ${REGISTRY_HOME}/docker-compose.yml >/dev/null
+  cat <<EOF | tee ${REGISTRY_HOME}/docker-compose.yml >/dev/null
 services:
   registry:
     image: registry:${REGISTRY_VERSION}
@@ -255,5 +256,4 @@ EOF
 {
   docker-compose -f ${REGISTRY_HOME}/docker-compose.yml up -d
 }
-fi
 fi
