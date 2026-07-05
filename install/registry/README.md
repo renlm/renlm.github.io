@@ -34,6 +34,8 @@
 ## 生成离线镜像包
 
 ```
+$ ossutil cp registry-3.1.1-amd64.tar.gz oss://renlm-github-io/docker/images/
+$ ossutil cp registry-3.1.1-arm64.tar.gz oss://renlm-github-io/docker/images/
 https://oss.renlm.cn/docker/images/registry-3.1.1-amd64.tar.gz
 https://oss.renlm.cn/docker/images/registry-3.1.1-arm64.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
@@ -49,6 +51,8 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 ```
 
 ```
+$ ossutil cp tools-amd64.tar.gz oss://renlm-github-io/docker/images/
+$ ossutil cp tools-arm64.tar.gz oss://renlm-github-io/docker/images/
 https://oss.renlm.cn/docker/images/tools-amd64.tar.gz
 https://oss.renlm.cn/docker/images/tools-arm64.tar.gz
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
@@ -64,9 +68,9 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 ```
 
 ```
+$ ossutil cp cert-manager-v1.20.2.tar.gz oss://renlm-github-io/docker/images/
 https://renlm.github.io/install/rancher/2.14.2/install.ini
 https://oss.renlm.cn/docker/images/cert-manager-v1.20.2.tar.gz
-$ ossutil cp cert-manager-v1.20.2.tar.gz oss://renlm-github-io/docker/images/
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
     --txt https://renlm.github.io/install/cert-manager/v1.20.2/cert-manager-images.txt \
@@ -74,9 +78,9 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 ```
 
 ```
+$ ossutil cp istio-1.30.2.tar.gz oss://renlm-github-io/docker/images/
 https://renlm.github.io/install/rancher/2.14.2/install.ini
 https://oss.renlm.cn/docker/images/istio-1.30.2.tar.gz
-$ ossutil cp istio-1.30.2.tar.gz oss://renlm-github-io/docker/images/
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
     --txt https://renlm.github.io/install/istio/1.30.2/istio-images.txt \
@@ -84,9 +88,9 @@ $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 ```
 
 ```
+$ ossutil cp rancher-images-v2.14.2.tar.gz oss://renlm-github-io/docker/images/
 https://renlm.github.io/install/rancher/2.14.2/install.ini
 https://oss.renlm.cn/docker/images/rancher-images-v2.14.2.tar.gz
-$ ossutil cp rancher-images-v2.14.2.tar.gz oss://renlm-github-io/docker/images/
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
     --txt https://renlm.github.io/install/rancher/2.14.2/rancher-images.txt \
