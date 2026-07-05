@@ -420,6 +420,7 @@ else
   rm -fr ${DOWNLOADS_ROOT}
 fi
 if [ ! -f ${INSTALL_DOCKER_BIN} ] || [ "${MODE}" = PKG ]; then
+  install_ini
   DOWNLOADS_FILE_DOCKER_SH=install.sh
   DOWNLOADS_FILE_DOCKER_TGZ=docker/${DOCKER_VERSION}/${ARCH}/docker-${DOCKER_VERSION}.tgz
   DOWNLOADS_FILE_DOCKER_BUILDX_BIN=docker/buildx/${DOCKER_BUILDX_VERSION}/buildx-v${DOCKER_BUILDX_VERSION}.linux-${ARCH_ALIAS}
