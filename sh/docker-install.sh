@@ -436,9 +436,9 @@ if [ ! -f ${INSTALL_DOCKER_BIN} ] || [ "${MODE}" = PKG ]; then
     kernel_parameter_adjustment
     mkdir -p /usr/libexec/docker/cli-plugins
     tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_TOOLS_IMAGES_TAR} -C ${DOWNLOADS_ROOT}/docker/images
-    tar -zxf ${DOWNLOADS_ROOT}/docker/${DOCKER_VERSION}/${ARCH}/docker-${DOCKER_VERSION}.tgz --strip-components=1 -C ${INSTALL_DOCKER_ROOT}
-    cp ${DOWNLOADS_ROOT}/docker/buildx/${DOCKER_BUILDX_VERSION}/buildx-v${DOCKER_BUILDX_VERSION}.linux-${ARCH_ALIAS} /usr/libexec/docker/cli-plugins/docker-buildx
-    cp ${DOWNLOADS_ROOT}/docker/compose/${DOCKER_COMPOSE_VERSION}/docker-compose-linux-${ARCH} /usr/libexec/docker/cli-plugins/docker-compose
+    tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_DOCKER_TGZ} --strip-components=1 -C ${INSTALL_DOCKER_ROOT}
+    cp ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_DOCKER_BUILDX_BIN} /usr/libexec/docker/cli-plugins/docker-buildx
+    cp ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_DOCKER_COMPOSE_BIN} /usr/libexec/docker/cli-plugins/docker-compose
     ln -sf /usr/libexec/docker/cli-plugins/docker-compose ${INSTALL_DOCKER_ROOT}/docker-compose
     ln -sf /usr/libexec/docker/cli-plugins/docker-buildx ${INSTALL_DOCKER_ROOT}/docker-buildx
     chmod +x ${INSTALL_DOCKER_ROOT}/docker-compose
