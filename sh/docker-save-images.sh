@@ -7,14 +7,14 @@ set -o noglob
 # $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | PLATFORM=linux/arm64 sh -s - -i registry:3.1.1 -i httpd:2 -o registry-3.1.1
 # $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | PLATFORM=linux/amd64 sh -s - -i moby/buildkit:buildx-stable-1 -i nginx:1.31.2-alpine -o tools
 # $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | PLATFORM=linux/arm64 sh -s - -i moby/buildkit:buildx-stable-1 -i nginx:1.31.2-alpine -o tools
-### 锚定 rancher 版本
+### 锚定 Rancher 版本
 # https://renlm.github.io/install/rancher/2.14.2/install.ini
 # $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
 #     sh -s - \
 #     --txt https://renlm.github.io/install/cert-manager/v1.20.2/cert-manager-images.txt \
 #     --txt https://renlm.github.io/install/rancher/2.14.2/rancher-images.txt \
 #     --txt https://renlm.github.io/install/istio/1.30.2/istio-images.txt \
-#     --output rancher-images-v2.14.2
+#     --output rancher-images-all-v2.14.2
 ########################################################################
 DOCKER_LOAD_IMAGES_SH="https://renlm.github.io/sh/docker-load-images.sh"
 DOWNLOADER_URL=${DOWNLOADER_URL:-"https://oss.renlm.cn"}
@@ -99,11 +99,6 @@ if ! which ossutil > /dev/null 2>&1; then
     chmod +x /usr/local/bin/ossutil
   }
 fi
-# ossutil cp registry-3.1.1-amd64.tar.gz oss://renlm-github-io/docker/images/
-# ossutil cp registry-3.1.1-arm64.tar.gz oss://renlm-github-io/docker/images/
-# ossutil cp tools-amd64.tar.gz oss://renlm-github-io/docker/images/
-# ossutil cp tools-arm64.tar.gz oss://renlm-github-io/docker/images/
-# ossutil cp rancher-images-v2.14.2.tar.gz oss://renlm-github-io/docker/images/
 if [ ! -f ~/.ossutilconfig ]; then
   cat <<EOF | tee ~/.ossutilconfig >/dev/null
 [Credentials]
