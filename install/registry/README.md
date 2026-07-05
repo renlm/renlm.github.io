@@ -36,6 +36,7 @@
 ```
 锚定 Rancher 版本
 https://renlm.github.io/install/rancher/2.14.2/install.ini
+$ ossutil cp rancher-images-all-v2.14.2.tar.gz oss://renlm-github-io/docker/images/
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
     --txt https://renlm.github.io/install/cert-manager/v1.20.2/cert-manager-images.txt \
