@@ -189,6 +189,7 @@ else
   if which docker > /dev/null 2>&1; then
     printf "[ ${_YELLOW_}已安装${_NC_} ] $(which docker)\n"
   else
+    install_ini
     # 离线模式
     if $DOWNLOAD_SKIP; then
       tar -zxf ${DOWNLOADS_BASENAME}/docker-install.${ARCH}.tar.gz
@@ -200,15 +201,14 @@ else
   fi
 
   # 启动registry
-  install_ini
-  DOWNLOADS_FILE_REGISTRY_IMAGES=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}
-  download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz ${_INS_REGISTRY_IMAGES_TAR_}
-  tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz -C ${DOWNLOADS_ROOT}/docker/images
-  sh ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}/docker-load-images.sh
   if [ -f ${REGISTRY_HOME}/docker-compose.yml ]; then
     warn "服务已存在：${REGISTRY_HOME}/docker-compose.yml"
   else
     mkdir -p ${REGISTRY_HOME}
+    DOWNLOADS_FILE_REGISTRY_IMAGES=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz ${_INS_REGISTRY_IMAGES_TAR_}
+    tar -zxf ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}.tar.gz -C ${DOWNLOADS_ROOT}/docker/images
+    sh ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES}/docker-load-images.sh
     echo "127.0.0.1 registry.local" >> /etc/hosts
     DEFAULT_HTPASSWD=$(head -c 32 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')
     docker run --rm --entrypoint htpasswd httpd:2 -b -nBC12 ${REGISTRY_USER} ${DEFAULT_HTPASSWD} > ${REGISTRY_HOME}/auth_htpasswd
