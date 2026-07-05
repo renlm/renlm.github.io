@@ -4,7 +4,6 @@
 	$ curl -sfL https://renlm.github.io/sh/docker-install.sh | DOCKER_ROOT=/data DOCKER_IPTABLES=true sh
 	
 ## 离线安装
-	
 	生成离线安装包
 	$ curl -sfL https://renlm.github.io/sh/docker-install.sh | MODE=PKG ARCH=x86_64 sh
 	$ curl -sfL https://renlm.github.io/sh/docker-install.sh | MODE=PKG ARCH=aarch64 sh
