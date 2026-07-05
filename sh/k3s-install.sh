@@ -2,7 +2,7 @@
 set -e
 set -o noglob
 ########################################################################
-### 锚定 rancher 版本
+### 锚定 Rancher 版本
 RANCHER_VERSION=${RANCHER_VERSION:-"2.14.2"}
 INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
 INSTALL_INI="${INSTALL_URL}/install/rancher/${RANCHER_VERSION}/install.ini"

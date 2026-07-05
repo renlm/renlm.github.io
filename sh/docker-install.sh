@@ -2,7 +2,6 @@
 set -e
 set -o noglob
 ########################################################################
-### 锚定 docker 版本
 DOCKER_VERSION=${DOCKER_VERSION:-"29.4.3"}
 INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
 INSTALL_INI="${INSTALL_URL}/install/docker/${DOCKER_VERSION}/install.ini"

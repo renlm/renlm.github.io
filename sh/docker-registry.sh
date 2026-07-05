@@ -2,17 +2,15 @@
 set -e
 set -o noglob
 ########################################################################
-# https://distribution.github.io/distribution/about/deploying
-DOCKER_INSTALL_SH="https://renlm.github.io/sh/docker-install.sh"
-REGISTRY_INSTALL_SH="https://renlm.github.io/sh/docker-registry.sh"
+REGISTRY_VERSION=${REGISTRY_VERSION:-"3.1.1"}
+INSTALL_URL=${INSTALL_URL:-"https://renlm.github.io"}
+INSTALL_INI="${INSTALL_URL}/install/registry/${REGISTRY_VERSION}/install.ini"
+DOWNLOAD_SKIP=${DOWNLOAD_SKIP:-false}
 DOCKER_ROOT=${DOCKER_ROOT:-"/data"}
 REGISTRY_HOME=${DOCKER_ROOT}/deploy/registry
 REGISTRY_USER=${REGISTRY_USER:-"registry@local"}
-REGISTRY_VERSION=${REGISTRY_VERSION:-"3.1.1"}
 REGISTRY_PORT=${REGISTRY_PORT:-"5000"}
 DOCKER_IPTABLES=${DOCKER_IPTABLES:-true}
-DOWNLOADER_URL=${DOWNLOADER_URL:-"https://oss.renlm.cn"}
-DOWNLOAD_SKIP=${DOWNLOAD_SKIP:-false}
 # 执行模式
 # INSTALL: 安装
 # PKG: 生成离线安装包
@@ -125,9 +123,11 @@ if [ "$ARCH" = auto ] || [ "$ARCH" = x86_64 ] || [ "$ARCH" = aarch64 ]; then
   fi
   if [ "$ARCH" = aarch64 ]; then
     ARCH_ALIAS=arm64
+    ARCH_ALIAS_UPPER=ARM64
   fi
   if [ "$ARCH" = x86_64 ]; then
     ARCH_ALIAS=amd64
+    ARCH_ALIAS_UPPER=AMD64
   fi
   {
     info "ARCH: $ARCH"
@@ -136,6 +136,28 @@ if [ "$ARCH" = auto ] || [ "$ARCH" = x86_64 ] || [ "$ARCH" = aarch64 ]; then
 else
   fatal "Unknown ARCH: $ARCH, auto or x86_64 or aarch64"
 fi
+
+install_ini() {
+  INSTALL_TIME=$(date +"%Y-%m-%d %H:%M:%S.%N")
+  download ${DOWNLOADS_ROOT}/.install.ini ${INSTALL_INI}
+  echo "# ${INSTALL_TIME}" > ${DOWNLOADS_ROOT}/install.ini
+  while IFS= read -r line; do
+    var_eq_num=$(echo $line | tr -cd "=" | wc -c)
+    if [ $var_eq_num -eq 1 ]; then
+      line_key=$(echo $line | cut -d "=" -f1)
+      line_val=$(echo $line | cut -d "=" -f2)
+      line_val=$(echo ${line_val} | sed "s|\${ARCH_ALIAS_UPPER}|${ARCH_ALIAS_UPPER}|g")
+      line_val=$(eval echo ${line_val} | sed "s/\\\$/\$/g")
+      echo "${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
+      export ${line_key}=${line_val}
+      if [ "$line_key" = DOCKER_VERSION ] || [ "$line_key" = DOCKER_BUILDX_VERSION ] || [ "$line_key" = DOCKER_COMPOSE_VERSION ]; then
+        echo "export ${line_key}=${line_val}" >> ~/.bashrc
+      fi
+    else
+      echo "${line}" >> ${DOWNLOADS_ROOT}/install.ini
+    fi
+  done < ${DOWNLOADS_ROOT}/.install.ini
+}
 
 # 生成离线包
 DOWNLOADS_ROOT=/opt/docker-registry
@@ -148,11 +170,11 @@ else
   rm -fr ${DOWNLOADS_ROOT}
 fi
 if [ "${MODE}" = PKG ]; then
-  DOWNLOADS_FILE_SH=install.sh
-  TOOLS_IMAGES_TAR=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}.tar.gz
-  download ${DOWNLOADS_ROOT}/${TOOLS_IMAGES_TAR} ${DOWNLOADER_URL}/${TOOLS_IMAGES_TAR}
-  download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_SH} ${REGISTRY_INSTALL_SH}
-  curl -sfL $DOCKER_INSTALL_SH | NOT_INNER_SH=false MODE=$MODE ARCH=$ARCH sh
+  DOWNLOADS_FILE_REGISTRY_SH=install.sh
+  DOWNLOADS_FILE_REGISTRY_IMAGES_TAR=docker/images/registry-${REGISTRY_VERSION}-${ARCH_ALIAS}.tar.gz
+  download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_SH} ${INS_REGISTRY_SH}
+  download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_REGISTRY_IMAGES_TAR} ${_INS_REGISTRY_IMAGES_TAR_}
+  curl -sfL $INS_DOCKER_SH | NOT_INNER_SH=false MODE=$MODE ARCH=$ARCH sh
   mv docker-install.${ARCH}.tar.gz $DOWNLOADS_ROOT
   info "生成离线包: tar -czf ${DOWNLOADS_BASENAME}.${ARCH}.tar.gz -C ${DOWNLOADS_ROOT%/*} ${DOWNLOADS_BASENAME}"
   tar -czf ${DOWNLOADS_BASENAME}.${ARCH}.tar.gz -C ${DOWNLOADS_ROOT%/*} ${DOWNLOADS_BASENAME}
@@ -171,7 +193,7 @@ else
       cat docker-install/install.sh | NOT_INNER_SH=false DOWNLOAD_SKIP=true DOCKER_ROOT=$DOCKER_ROOT DOCKER_IPTABLES=$DOCKER_IPTABLES sh
     # 在线模式
     else
-      curl -sfL $DOCKER_INSTALL_SH | NOT_INNER_SH=false DOCKER_ROOT=$DOCKER_ROOT DOCKER_IPTABLES=$DOCKER_IPTABLES sh
+      curl -sfL $INS_DOCKER_SH | NOT_INNER_SH=false DOCKER_ROOT=$DOCKER_ROOT DOCKER_IPTABLES=$DOCKER_IPTABLES sh
     fi
   fi
 
