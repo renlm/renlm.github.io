@@ -21,7 +21,7 @@
 ## 导入离线镜像包
 	$ wget https://oss.renlm.cn/docker/images/rancher-images-v2.14.2.tar.gz
 	$ tar -zxvf rancher-images-v2.14.2.tar.gz
-	$ sh rancher-images-v2.14.2/docker-load-images.sh
+	$ TAG_ENABLE=true INSECURE_REGISTRY=true TAG_REGISTRY=registry.local:5000 sh rancher-images-v2.14.2/docker-load-images.sh
 	
 ## 生成离线镜像包
 
