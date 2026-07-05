@@ -360,6 +360,12 @@ mirrors:
   quay.io:
     endpoint:
     - ${REGISTRY_URL}/v2/quay.io
+  ghcr.io:
+    endpoint:
+    - ${REGISTRY_URL}/v2/ghcr.io
+  registry.istio.io:
+    endpoint:
+    - ${REGISTRY_URL}/v2/registry.istio.io
 configs:
   "${REGISTRY}":
     auth:

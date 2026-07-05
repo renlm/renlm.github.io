@@ -4,7 +4,9 @@
 	$ helm fetch rancher-stable/rancher --version=${RANCHER_VERSION}
 	
 ## <a href="/install/registry" target="_blank">部署registry</a> 
-
+	私有镜像仓库
+	解决镜像下载问题
+	
 ## 镜像清单
 	$ export RANCHER_VERSION=2.14.2
 	$ wget -O rancher-images.txt \
