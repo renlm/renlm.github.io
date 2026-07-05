@@ -25,8 +25,6 @@ ARCH=${ARCH:-"auto"}
 ### 一键安装
 # $ curl -sfL https://renlm.github.io/sh/docker-registry.sh | DOCKER_ROOT=/data DOCKER_IPTABLES=true sh
 ########################################################################
-
-########################################################################
 ###### 离线模式
 ### 生成离线安装包
 # $ curl -sfL https://renlm.github.io/sh/docker-registry.sh | MODE=PKG ARCH=x86_64 sh
@@ -38,7 +36,6 @@ ARCH=${ARCH:-"auto"}
 ### 离线安装
 # $ cat docker-registry/install.sh | DOWNLOAD_SKIP=true DOCKER_ROOT=/data DOCKER_IPTABLES=true sh
 ########################################################################
-
 # 颜色代码
 _RED_='\033[0;31m'    # 红色
 _GREEN_='\033[0;32m'  # 绿色

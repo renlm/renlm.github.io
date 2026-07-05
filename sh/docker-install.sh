@@ -1,7 +1,6 @@
 #!/bin/sh
 set -e
 set -o noglob
-
 ########################################################################
 ### 锚定 docker 版本
 DOCKER_VERSION=${DOCKER_VERSION:-"29.4.3"}
@@ -43,7 +42,6 @@ ARCH=${ARCH:-"auto"}
 # $ docker volume prune -a
 # $ docker builder prune -a
 ########################################################################
-
 # 颜色代码
 _RED_='\033[0;31m'    # 红色
 _GREEN_='\033[0;32m'  # 绿色

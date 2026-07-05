@@ -1,7 +1,6 @@
 #!/bin/sh
 set -e
 set -o noglob
-
 ########################################################################
 ### 锚定 rancher 版本
 RANCHER_VERSION=${RANCHER_VERSION:-"2.14.2"}
@@ -55,7 +54,6 @@ CATTLE_NEW_SIGNED_CERT_EXPIRATION_DAYS=3650
 ### 卸载 Rancher
 # $ helm uninstall rancher -n cattle-system
 ########################################################################
-
 ### 镜像仓库及集群Token设置
 # $ docker login --username=registry@local http://registry.local:5000
 if [ ! "$MODE" = PKG ]; then
