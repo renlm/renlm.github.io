@@ -3,9 +3,8 @@
 	$ helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 	$ helm fetch rancher-stable/rancher --version=${RANCHER_VERSION}
 	
-## 部署registry
-	<a href="/install/registry" target="_blank">部署registry</a> 
-	
+## <a href="/install/registry" target="_blank">部署registry</a> 
+
 ## 镜像清单
 	$ export RANCHER_VERSION=2.14.2
 	$ wget -O rancher-images.txt \
