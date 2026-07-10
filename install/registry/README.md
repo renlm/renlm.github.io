@@ -42,21 +42,22 @@
 ## 生成离线镜像包
 
 ```
-锚定 Rancher 版本
-https://renlm.github.io/install/rancher/2.14.2/install.ini
-
 $ ossutil cp cert-manager-v1.20.2.tar.gz oss://renlm-github-io/docker/images/
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
     --txt https://renlm.github.io/install/cert-manager/v1.20.2/cert-manager-images.txt \
     --output cert-manager-v1.20.2
-    
+```
+
+```
 $ ossutil cp istio-1.30.2.tar.gz oss://renlm-github-io/docker/images/
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
     --txt https://renlm.github.io/install/istio/1.30.2/istio-images.txt \
     --output istio-1.30.2
-    
+```
+
+```
 $ ossutil cp rancher-2.14.2.tar.gz oss://renlm-github-io/docker/images/
 $ curl -sfL https://renlm.github.io/sh/docker-save-images.sh | \
     sh -s - \
