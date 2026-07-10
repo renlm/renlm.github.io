@@ -23,3 +23,5 @@ registry.istio.io/release/pilot:1.30.2
 registry.istio.io/release/pilot:1.30.2-distroless
 registry.istio.io/release/proxyv2:1.30.2
 registry.istio.io/release/proxyv2:1.30.2-distroless
+registry.istio.io/release/ztunnel:1.30.2
+registry.istio.io/release/ztunnel:1.30.2-distroless
