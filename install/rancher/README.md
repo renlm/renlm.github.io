@@ -156,6 +156,7 @@ $ istioctl version
 	$ istioctl install -y --set profile=ambient --set values.global.platform=k3s
 	$ kubectl create namespace istio-ingress
 	$ istioctl install -y -f k3s-install/istio.yaml
+	$ kubectl apply -f k3s-install/istio/rancher.yaml
 	
 	修改 IstioOperator 配置后重启
 	$ kubectl get deploy -A
