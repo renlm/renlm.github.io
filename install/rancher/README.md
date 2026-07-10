@@ -153,7 +153,7 @@ $ istioctl version
 ### 离线 - istio
 	https://istio.io/latest/docs/ambient/install/istioctl
 	$ kubectl apply --server-side -f k3s-install/istio/gateway-api/${KUBERNETES_SIGS_GATEWAY_API_VERSION}/experimental-install.yaml
-	$ istioctl install -y --set profile=ambient
+	$ istioctl install -y --set profile=ambient --set values.global.platform=k3s
 	$ kubectl create namespace istio-ingress
 	$ istioctl install -y -f k3s-install/istio.yaml
 	
