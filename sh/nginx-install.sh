@@ -10,7 +10,6 @@ set -o noglob
 # $ curl -sfL https://renlm.github.io/sh/nginx-install.sh | \
 #     sh -s - \
 #     --acme registry.renlm.cn=http://{{LOCAL_IP}}:5000 \
-#     --acme istio.renlm.cn=http://{{LOCAL_IP}}:5000 \
 #     --acme rancher.renlm.cn=http://{{LOCAL_IP}}:30080
 ### 手动触发配置变更
 # 默认配置目录: /data/deploy/nginx/conf.d

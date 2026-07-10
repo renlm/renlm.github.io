@@ -23,7 +23,6 @@
 	$ curl -sfL https://renlm.github.io/sh/nginx-install.sh | \
         sh -s - \
         --acme registry.renlm.cn=http://{{LOCAL_IP}}:5000 \
-        --acme istio.renlm.cn=http://{{LOCAL_IP}}:5000 \
         --acme rancher.renlm.cn=http://{{LOCAL_IP}}:30080
 
 ## 导入离线镜像包
