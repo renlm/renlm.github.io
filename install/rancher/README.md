@@ -157,3 +157,7 @@ $ istioctl version
 	$ kubectl create namespace istio-ingress
 	$ istioctl install -y -f k3s-install/istio.yaml
 	
+	修改 IstioOperator 配置后重启
+	$ kubectl get deploy -A
+	$ kubectl rollout restart deploy/istio-ingressgateway -n istio-system
+	
