@@ -415,7 +415,7 @@ install_ini() {
       line_val=$(eval echo ${line_val} | sed "s/\\\$/\$/g")
       echo "${line_key}=${line_val}" >> ${DOWNLOADS_ROOT}/install.ini
       export ${line_key}=${line_val}
-      if [ "$line_key" = HELM_VERSION ] || [ "$line_key" = INS_K3S_VERSION ] || [ "$line_key" = CERT_MANAGER_VERSION ] || [ "$line_key" = RANCHER_VERSION ] || [ "$line_key" = ISTIO_VERSION ]; then
+      if [ "$line_key" = HELM_VERSION ] || [ "$line_key" = INS_K3S_VERSION ] || [ "$line_key" = CERT_MANAGER_VERSION ] || [ "$line_key" = RANCHER_VERSION ] || [ "$line_key" = ISTIO_VERSION ] || [ "$line_key" = KUBERNETES_SIGS_GATEWAY_API_VERSION ]; then
         line_bashrc_num=$(grep "^export ${line_key}=${line_val}$" ~/.bashrc | wc -l || true)
         if [ $line_bashrc_num -eq 0 ]; then
           echo "export ${line_key}=${line_val}" >> ~/.bashrc
@@ -451,6 +451,7 @@ if [ ! -f ${INSTALL_K3S_BIN} ] || [ "${MODE}" = PKG ]; then
   DOWNLOADS_FILE_RANCHER_YAML=rancher.yaml
   DOWNLOADS_FILE_ISTIO_TAR_GZ=istio-${ISTIO_VERSION}-linux-${ARCH_ALIAS}.tar.gz
   DOWNLOADS_FILE_ISTIO_YAML=istio.yaml
+  DOWNLOADS_FILE_KUBERNETES_SIGS_GATEWAY_API_YAML=gateway-api/${KUBERNETES_SIGS_GATEWAY_API_VERSION}/experimental-install.yaml
   { # 下载资源
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_K3S_SH} ${INS_K3S_SH}
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_HELM_TAR_GZ} ${_INS_HELM_TAR_GZ_}
@@ -461,6 +462,7 @@ if [ ! -f ${INSTALL_K3S_BIN} ] || [ "${MODE}" = PKG ]; then
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_RANCHER_YAML} ${INS_RANCHER_YAML}
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_ISTIO_TAR_GZ} ${_INS_ISTIO_TAR_GZ_}
     download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_ISTIO_YAML} ${INS_ISTIO_YAML}
+    download ${DOWNLOADS_ROOT}/${DOWNLOADS_FILE_KUBERNETES_SIGS_GATEWAY_API_YAML} ${INS_KUBERNETES_SIGS_GATEWAY_API_YAML}
   }
   # 安装校验
   if [ "${MODE}" = INSTALL ]; then
