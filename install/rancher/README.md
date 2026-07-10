@@ -155,10 +155,17 @@ $ istioctl version
 	$ kubectl apply --server-side -f k3s-install/istio/gateway-api/${KUBERNETES_SIGS_GATEWAY_API_VERSION}/experimental-install.yaml
 	$ istioctl install -y --set profile=ambient --set values.global.platform=k3s
 	$ kubectl create namespace istio-ingress
+	
+	【可选】代理访问 Rancher, 并自动申请域名证书 
 	$ istioctl install -y -f k3s-install/istio.yaml
 	$ kubectl apply -f k3s-install/istio/rancher.yaml
+	【参考】证书申请失败，删除certificate手动重试
+	$ kubectl describe certificate -n istio-ingress
+	$ kubectl describe challenges --all-namespaces
+	$ kubectl delete certificate istio-gateway -n istio-ingress
+	$ kubectl apply -f k3s-install/istio/rancher.yaml
 	
-	修改 IstioOperator 配置后重启
+	【参考】修改 IstioOperator 配置后重启
 	$ kubectl get deploy -A
 	$ kubectl rollout restart deploy/istio-ingressgateway -n istio-system
 	
