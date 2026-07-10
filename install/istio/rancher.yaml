@@ -35,9 +35,6 @@ items:
     secretName: tls-istio-gateway
     duration: 2160h
     renewBefore: 360h
-    subject:
-      organizations:
-      - renlm.cn
     dnsNames:
     - rancher.renlm.cn
     issuerRef:
