@@ -154,10 +154,12 @@ $ istioctl version
 	https://istio.io/latest/docs/ambient/install/istioctl
 	$ kubectl apply --server-side -f k3s-install/istio/gateway-api/${KUBERNETES_SIGS_GATEWAY_API_VERSION}/experimental-install.yaml
 	$ istioctl install -y --set profile=ambient --set values.global.platform=k3s
-	$ kubectl create namespace istio-ingress
 	
-	【可选】代理访问 Rancher, 并自动申请域名证书 
+	【可选】代理访问 Rancher, 并自动申请域名证书
+	$ kubectl create namespace istio-ingress
 	$ istioctl install -y -f k3s-install/istio.yaml
+	【备注】注意替换域名为自己的
+	$ sed -i "s|rancher.renlm.cn|xxx.com|g" k3s-install/istio/rancher.yaml
 	$ kubectl apply -f k3s-install/istio/rancher.yaml
 	【参考】证书申请失败，删除certificate手动重试
 	$ kubectl describe certificate -n istio-ingress
