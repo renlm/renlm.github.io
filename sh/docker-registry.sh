@@ -11,6 +11,10 @@ REGISTRY_HOME=${DOCKER_ROOT}/deploy/registry
 REGISTRY_USER=${REGISTRY_USER:-"registry@local"}
 REGISTRY_PORT=${REGISTRY_PORT:-"5000"}
 DOCKER_IPTABLES=${DOCKER_IPTABLES:-true}
+# 存储驱动
+# filesystem: 本地存储
+# s3: 云存储
+REGISTRY_STORAGE=${REGISTRY_STORAGE:-"filesystem"}
 # 执行模式
 # INSTALL: 安装
 # PKG: 生成离线安装包
@@ -22,6 +26,7 @@ MODE=${MODE:-"INSTALL"}
 ARCH=${ARCH:-"auto"}
 ### 一键安装
 # $ curl -sfL https://renlm.github.io/sh/docker-registry.sh | DOCKER_ROOT=/data DOCKER_IPTABLES=true sh
+# $ curl -sfL https://renlm.github.io/sh/docker-registry.sh | DOCKER_ROOT=/data DOCKER_IPTABLES=true REGISTRY_STORAGE=s3 sh
 ########################################################################
 ###### 离线模式
 ### 生成离线安装包
@@ -226,6 +231,88 @@ registry-mirrors=["http://registry.local:${REGISTRY_PORT}"]
 insecure-registries=["registry.local:${REGISTRY_PORT}"]
 
 EOF
+if [ "${REGISTRY_STORAGE}" = s3 ]; then
+  read -p "STORAGE_S3_ACCESSKEY [ accesskey ] : " STORAGE_S3_ACCESSKEY < /dev/tty
+  read -p "STORAGE_S3_SECRETKEY [ ****** ] : " STORAGE_S3_SECRETKEY < /dev/tty
+  read -p "STORAGE_S3_REGION [ cn-north-4 ] : " STORAGE_S3_REGION < /dev/tty
+  read -p "STORAGE_S3_REGIONENDPOINT [ obs.cn-north-4.myhuaweicloud.com ] : " STORAGE_S3_REGIONENDPOINT < /dev/tty
+  read -p "STORAGE_S3_BUCKET [ registry-renlm-cn ] : " STORAGE_S3_BUCKET < /dev/tty
+  read -p "STORAGE_S3_SECURE [ true ] : " STORAGE_S3_SECURE < /dev/tty
+  read -p "STORAGE_S3_V4AUTH [ true ] : " STORAGE_S3_V4AUTH < /dev/tty
+  read -p "STORAGE_S3_CHUNKSIZE [ 5242880 ] : " STORAGE_S3_CHUNKSIZE < /dev/tty
+  read -p "STORAGE_S3_ROOTDIRECTORY [ docker-registry ] : " STORAGE_S3_ROOTDIRECTORY < /dev/tty
+  read -p "STORAGE_TAG_CONCURRENCYLIMIT [ 8 ] : " STORAGE_TAG_CONCURRENCYLIMIT < /dev/tty
+  STORAGE_S3_ACCESSKEY=${STORAGE_S3_ACCESSKEY:-"accesskey"}
+  STORAGE_S3_SECRETKEY=${STORAGE_S3_SECRETKEY:-"******"}
+  STORAGE_S3_REGION=${STORAGE_S3_REGION:-"cn-north-4"}
+  STORAGE_S3_REGIONENDPOINT=${STORAGE_S3_REGIONENDPOINT:-"obs.cn-north-4.myhuaweicloud.com"}
+  STORAGE_S3_BUCKET=${STORAGE_S3_BUCKET:-"registry-renlm-cn"}
+  STORAGE_S3_SECURE=${STORAGE_S3_SECURE:-"true"}
+  STORAGE_S3_V4AUTH=${STORAGE_S3_V4AUTH:-"true"}
+  STORAGE_S3_CHUNKSIZE=${STORAGE_S3_CHUNKSIZE:-"5242880"}
+  STORAGE_S3_ROOTDIRECTORY=${STORAGE_S3_ROOTDIRECTORY:-"docker-registry"}
+  STORAGE_TAG_CONCURRENCYLIMIT=${STORAGE_TAG_CONCURRENCYLIMIT:-"8"}
+  cat <<EOF | tee ${REGISTRY_HOME}/config.yml >/dev/null
+version: 0.1
+log:
+  level: info
+  fields:
+    service: registry
+storage:
+  cache:
+    blobdescriptor: inmemory
+  s3:
+    accesskey: ${STORAGE_S3_ACCESSKEY}
+    secretkey: ${STORAGE_S3_SECRETKEY}
+    region: ${STORAGE_S3_REGION}
+    regionendpoint: ${STORAGE_S3_REGIONENDPOINT}
+    bucket: ${STORAGE_S3_BUCKET}
+    secure: ${STORAGE_S3_SECURE}
+    v4auth: ${STORAGE_S3_V4AUTH}
+    chunksize: ${STORAGE_S3_CHUNKSIZE}
+    rootdirectory: ${STORAGE_S3_ROOTDIRECTORY}
+  tag:
+    concurrencylimit: ${STORAGE_TAG_CONCURRENCYLIMIT}
+http:
+  addr: 0.0.0.0:${REGISTRY_PORT}
+  headers:
+    X-Content-Type-Options:
+    - nosniff
+auth:
+  htpasswd:
+    realm: basic-realm
+    path: /auth/htpasswd
+health:
+  storagedriver:
+    enabled: true
+    interval: 10s
+    threshold: 3
+    
+EOF
+  cat <<EOF | tee ${REGISTRY_HOME}/docker-compose.yml >/dev/null
+services:
+  registry:
+    image: registry:${REGISTRY_VERSION}
+    container_name: registry
+    hostname: registry
+    restart: always
+    ports:
+    - ${REGISTRY_PORT}:${REGISTRY_PORT}
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - --spider
+      - http://localhost:${REGISTRY_PORT}
+      interval: 15s
+      timeout: 3s
+      retries: 4
+    volumes:
+    - ${REGISTRY_HOME}/auth_htpasswd:/auth/htpasswd
+    - ${REGISTRY_HOME}/config.yml:/etc/distribution/config.yml
+    
+EOF
+else
   cat <<EOF | tee ${REGISTRY_HOME}/docker-compose.yml >/dev/null
 services:
   registry:
@@ -256,6 +343,7 @@ services:
     - ${REGISTRY_HOME}/var_lib_registry:/var/lib/registry
     
 EOF
+fi
 {
   docker-compose -f ${REGISTRY_HOME}/docker-compose.yml up -d
 }

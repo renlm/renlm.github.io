@@ -2,6 +2,7 @@
 
 ## 一键安装
 	$ curl -sfL https://renlm.github.io/sh/docker-registry.sh | DOCKER_ROOT=/data DOCKER_IPTABLES=true sh
+	$ curl -sfL https://renlm.github.io/sh/docker-registry.sh | DOCKER_ROOT=/data DOCKER_IPTABLES=true REGISTRY_STORAGE=s3 sh
 	
 ## 离线模式
 	生成离线安装包
