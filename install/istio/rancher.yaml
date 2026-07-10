@@ -1,0 +1,46 @@
+# https://istio.io/latest/zh/docs/reference/config/networking/gateway/
+# https://istio.io/latest/zh/docs/reference/config/networking/virtual-service/
+apiVersion: v1
+kind: List
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: IngressClass
+  metadata:
+    name: istio
+  spec:
+    controller: istio.io/ingress-controller
+- apiVersion: networking.istio.io/v1
+  kind: Gateway
+  metadata:
+    name: istio-gateway
+    namespace: istio-system
+  spec:
+    selector:
+      istio: ingressgateway
+    servers:
+    - port:
+        number: 30080
+        protocol: HTTP
+        name: http
+      hosts:
+      - rancher.renlm.cn
+- apiVersion: networking.istio.io/v1
+  kind: VirtualService
+  metadata:
+    name: rancher
+    namespace: istio-system
+  spec:
+    hosts:
+    - rancher.renlm.cn
+    gateways:
+    - istio-gateway
+    http:
+    - match:
+      - port: 30080
+      route:
+      - weight: 100
+        destination:
+          host: rancher.cattle-system.svc.cluster.local
+          port:
+            number: 80
+            
