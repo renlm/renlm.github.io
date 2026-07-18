@@ -25,7 +25,12 @@
         sh -s - \
         --acme registry.renlm.cn=http://{{LOCAL_IP}}:5000 \
         --acme rancher.renlm.cn=http://{{LOCAL_IP}}:30080
-
+        
+    手动触发配置变更
+	默认配置目录: /data/deploy/nginx/conf.d
+	$ docker exec nginx /docker-entrypoint.d/init.sh
+	$ docker exec nginx nginx -s reload
+	
 ## 导入离线镜像包
 	锚定 Rancher 版本
 	https://renlm.github.io/install/rancher/2.14.2/install.ini
