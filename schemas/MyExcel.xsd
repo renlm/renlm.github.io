@@ -67,6 +67,8 @@
                     <xsd:attribute name="optional" type="xsd:boolean" use="optional" default="false"/>
                     <!-- 列宽（可选，256一个单位，默认最小8*256） -->
                     <xsd:attribute name="width256" type="xsd:integer" use="optional" default="8"/>
+                    <!-- 字符最大长度 -->
+                    <xsd:attribute name="max-length" type="xsd:integer" use="optional"/>
                     <!-- 列对齐方式（可选，默认左对齐，数字及日期右对齐，布尔型居中） -->
                     <xsd:attribute name="align" use="optional">
                         <xsd:simpleType>
