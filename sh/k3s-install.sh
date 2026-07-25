@@ -403,6 +403,7 @@ fi
 }
 
 install_ini() {
+  touch ~/.bashrc
   INSTALL_TIME=$(date +"%Y-%m-%d %H:%M:%S.%N")
   download ${DOWNLOADS_ROOT}/.install.ini ${INSTALL_INI}
   echo "# ${INSTALL_TIME}" > ${DOWNLOADS_ROOT}/install.ini
