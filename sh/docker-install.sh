@@ -291,6 +291,7 @@ WantedBy=multi-user.target
 EOF
   verify_rc=0
   verify_output=$(systemd-analyze verify /etc/systemd/system/docker.service 2>&1) || verify_rc=$?
+  # 旧版 systemd 兼容
   if [ $verify_rc -ne 0 ] || grep -q "Unknown lvalue" <<< "$verify_output"; then
     cat <<EOF | tee ${DOCKER_SERVICE_FILE} >/dev/null
 [Unit]
