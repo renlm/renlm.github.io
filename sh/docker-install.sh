@@ -493,6 +493,11 @@ if [ ! -f ${INSTALL_DOCKER_BIN} ] || [ "${MODE}" = PKG ]; then
     ln -sf /usr/libexec/docker/cli-plugins/docker-buildx ${INSTALL_DOCKER_ROOT}/docker-buildx
     chmod +x ${INSTALL_DOCKER_ROOT}/docker-compose
     chmod +x ${INSTALL_DOCKER_ROOT}/docker-buildx
+    if [ -d /usr/local/bin ]; then
+      rm -fr /usr/local/bin/docker-compose
+      ln -sf ${INSTALL_DOCKER_ROOT}/docker-compose /usr/local/bin/docker-compose
+      chmod +x /usr/local/bin/docker-compose
+    fi
     if [ -f ${INSTALL_DOCKER_BIN} ]; then
       printf "[ ${_GREEN_}开始安装${_NC_} ] ${INSTALL_DOCKER_BIN}\n"
       create_service
