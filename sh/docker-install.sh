@@ -494,6 +494,7 @@ if [ ! -f ${INSTALL_DOCKER_BIN} ] || [ "${MODE}" = PKG ]; then
     chmod +x ${INSTALL_DOCKER_ROOT}/docker-compose
     chmod +x ${INSTALL_DOCKER_ROOT}/docker-buildx
     if [ -d /usr/local/bin ]; then
+      # 兼容处理
       rm -fr /usr/local/bin/docker-compose
       ln -sf ${INSTALL_DOCKER_ROOT}/docker-compose /usr/local/bin/docker-compose
     fi
