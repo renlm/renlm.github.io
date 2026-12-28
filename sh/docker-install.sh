@@ -289,6 +289,51 @@ OOMScoreAdjust=-500
 WantedBy=multi-user.target
 
 EOF
+  verify_rc=0
+  verify_output=$(systemd-analyze verify /etc/systemd/system/docker.service 2>&1) || verify_rc=$?
+  if [ $verify_rc -ne 0 ] || grep -q "Unknown lvalue" <<< "$verify_output"; then
+    cat <<EOF | tee ${DOCKER_SERVICE_FILE} >/dev/null
+[Unit]
+Description=Docker Application Container Engine
+Documentation=https://docs.docker.com
+After=network-online.target nss-lookup.target docker.socket firewalld.service containerd.service time-set.target
+Wants=network-online.target containerd.service
+Requires=docker.socket
+
+[Service]
+Type=notify
+# the default is not to use systemd for cgroups because the delegate issues still
+# exists and systemd currently does not support the cgroup feature set required
+# for containers run by docker
+ExecStart=${INSTALL_DOCKER_ROOT}/dockerd --iptables=${DOCKER_IPTABLES} --ip6tables=${DOCKER_IP6TABLES} --default-ulimit nofile=655350:655350 --config-file ${DOCKER_CONFIG} -H fd:// --containerd=/run/containerd/containerd.sock
+ExecReload=/bin/kill -s HUP \$MAINPID
+TimeoutStartSec=0
+RestartSec=2
+Restart=always
+StartLimitBurst=3
+StartLimitInterval=60s
+
+# Having non-zero Limit*s causes performance problems due to accounting overhead
+# in the kernel. We recommend using cgroups to do container-local accounting.
+LimitNPROC=infinity
+LimitCORE=infinity
+
+# Comment TasksMax if your systemd version does not support it.
+# Only systemd 226 and above support this option.
+TasksMax=infinity
+
+# set delegate yes so that systemd does not reset the cgroups of docker containers
+Delegate=yes
+
+# kill only the docker process, not all processes in the cgroup
+KillMode=process
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target
+
+EOF
+  fi
   cat <<EOF | tee ${DOCKER_SOCKET_FILE} >/dev/null
 [Unit]
 Description=Docker Socket for the API
